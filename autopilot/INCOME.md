@@ -13,6 +13,7 @@ only the owner can do (signups and payouts must be in the owner's name).
 | 5 | Sponsored cards and "Advertise" page | Planned (ROADMAP 8) | Builds slot and page | Agrees deals, sends Stripe invoices |
 | 6 | Paid checklists (GorkhaPay products) | On sale at GorkhaPay; linked from News Nepal visa pages and AUD to NPR page since 2026-11-28 (PR #19) | Keeps links and price in step with GorkhaPay `config.json` | Nothing |
 | 7 | Crypto donations | Live | Keeps the box tidy | Nothing |
+| 8 | Social reach via daily share card (brings readers to the rates and checklist pages) | Ready since 2026-11-29 at `/share/` | Builds the picture and captions every hour | Posts it by hand to own Facebook page / Viber groups (optional, 30 seconds a day) |
 
 Rejected: crypto exchange or trading referrals (illegal in Nepal), paid visa advice (needs MARA registration),
 selling readers' data, spammy popups.
@@ -22,3 +23,5 @@ selling readers' data, spammy popups.
 2. Pick an email provider and add its signup form id when ROADMAP 3 ships.
 3. Sign up to Remitly and Wise partner programs (also helps GorkhaPay).
 4. Optional: `ANTHROPIC_API_KEY` repo secret for Nepali translations.
+5. Optional, free: post the daily share card from https://uniquepoudell.github.io/newsnepal/share/ to your own
+   Facebook page or Viber groups. It is the fastest way to get first readers while the site has no search traffic.

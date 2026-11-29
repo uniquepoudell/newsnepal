@@ -17,9 +17,15 @@ Rank by: more readers or more income per hour of work. Keep each item small enou
       reliable source can be read automatically).
     - "IPO calendar Nepal": open and upcoming IPOs from the NEPSE / SEBON news we already collect, with links to
       the official result checker (never ask readers for their BOID or login).
-0b. **Daily share card.** Each build makes a square "Today in Nepal money" image (rates, NEPSE line, 3 headlines)
-    and a caption in English and Nepali, saved at `/share/today.png` and `/share/today.txt`, so the owner can post
-    it to Facebook, TikTok or Viber groups in 30 seconds. Never post automatically.
+0b. ~~**Daily share card.**~~ Done 2026-11-29 (PR link in log): `share/today.png` (1080x1080, NRB buying rates for
+    AUD, USD, SAR, QAR, AED, MYR, KRW + 3 headlines), `share/today.txt`, `share/today.ne.txt`, `share/index.html`
+    (noindex). No NEPSE line yet: no official NEPSE number source wired in. Built by `scripts/share_card.py` as a
+    separate workflow step, so it never touches `build.py`.
+    **Next:** link `/share/` from the footer or About page once PR #20 (citizenship page, touches `build.py`) merges.
+0d. **"This week in Nepal money" weekly page (idea from SBS Nepali's "Last 7 days in Nepal", 2026-11-29).** A dated
+    page each Sunday (`week-YYYY-MM-DD.html`): 7-day NRB rate change for the corridor currencies (from
+    `rates-history.json`) plus the week's top Nepal money stories with links. Good for search, and a second share
+    card for the weekend. Needs `build.py`, so start after PR #20 merges.
 0c. ~~**Sell what we already have.**~~ Done 2026-11-28 (PR #19): "Our checklists" box (A$5 each, links to the
     GorkhaPay sales pages) in the visa sidebar on all 8 visa pages and on `aud-to-npr.html`. Next step: a short
     in-story line under visa stories once topic/story pages exist (ROADMAP 1).
@@ -28,7 +34,8 @@ Rank by: more readers or more income per hour of work. Keep each item small enou
    matching stories. Add them to the sitemap and nav. Search engines rank pages, not one long home page.
 2. **SEO basics on every page.** Open Graph and Twitter card tags with the story or topic picture, canonical
    URLs, JSON-LD (`NewsArticle` list / `WebSite` with search), and a better `<title>` and description per page.
-3. **Daily email digest, ready to switch on.** Build the digest HTML and RSS-to-email feed and a signup box that
+3. **Daily email digest, ready to switch on.** (2026-11-29: Morning Brew grew mostly through a reader referral
+   program and earns from sponsors in the email; plan a simple "share with a friend" line in the digest.) Build the digest HTML and RSS-to-email feed and a signup box that
    stays hidden until the owner picks a provider (Buttondown, MailerLite or Beehiiv free tier). List the signup
    in `INCOME.md`. An email list is the strongest income asset a small news site can own.
 4. **Speed.** Lazy-load images below the fold, set width and height on images, inline the critical CSS, and
@@ -46,6 +53,7 @@ Rank by: more readers or more income per hour of work. Keep each item small enou
     2026-11-26 build: SBS Nepali keeps 1 of 69 and "Nepali news: Australia visa" 0 of 3; check their keyword match.
 
 ## Done
+- 2026-11-29: Daily share card at `/share/` (picture + English and Nepali captions).
 - 2026-11-28: "Our checklists" product box on visa pages and AUD to NPR (PR #19).
 - 2026-11-27: Currency landing pages (`sar-to-npr.html` etc., PR #18).
 - 2026-11-27: NRB API retries + last saved NRB day before market fallback (PR #17). Builds 2026-11-26 11:54 to

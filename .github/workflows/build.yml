@@ -32,7 +32,9 @@ jobs:
         continue-on-error: true   # lets the build run even before Pages is switched on
 
       - name: Run offline tests
-        run: python tests/test_build.py
+        run: |
+          python tests/test_build.py
+          python tests/test_share_card.py
 
       - name: Install the Claude API client (for Nepali translation)
         run: pip install --quiet anthropic pillow
@@ -48,6 +50,12 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_AI_TOKEN: ${{ secrets.CLOUDFLARE_AI_TOKEN }}
         run: python scripts/build.py --out public
+
+      # Square "Today in Nepal money" picture + captions at /share/ for the owner to post by hand.
+      - name: Make the daily share card
+        env:
+          SITE_BASE_URL: ${{ vars.CUSTOM_DOMAIN != '' && format('https://{0}', vars.CUSTOM_DOMAIN) || steps.pages.outputs.base_url }}
+        run: python scripts/share_card.py --out public
 
       - uses: actions/upload-pages-artifact@v3
         with:
