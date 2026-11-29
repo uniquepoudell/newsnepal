@@ -226,3 +226,11 @@ The free Workers plan includes 10,000 "neurons" a day, enough for about 50 to 15
 FLUX.1 schnell model. The site makes at most 6 per hour (`images.generate.per_build`). Above the free amount
 the free plan simply stops for the day (no bill); on the paid Workers plan (US$5/month) extra pictures cost
 about US$0.001 to US$0.002 each.
+
+## Part 9. Daily share card (post it yourself in 30 seconds)
+
+Every build makes a square "Today in Nepal money" picture with today's Nepal Rastra Bank buying rates for
+AUD, USD, SAR, QAR, AED, MYR and KRW and three top headlines, plus captions in English and Nepali.
+Open `<your site>/share/` (for now https://uniquepoudell.github.io/newsnepal/share/), download the picture,
+copy a caption and post it to your Facebook page, Viber groups or TikTok. Nothing is posted automatically.
+The page is hidden from search engines. Direct links: `share/today.png`, `share/today.txt`, `share/today.ne.txt`.
