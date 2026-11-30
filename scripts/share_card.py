@@ -238,6 +238,7 @@ img{{max-width:100%;height:auto;border-radius:8px}}textarea{{width:100%;box-sizi
 </head><body><h1>Today in Nepal money: {html.escape(day)}</h1>
 <p>A picture and captions for Facebook, Viber or TikTok. Nothing here is posted automatically.
 <a href="../index.html">Back to News Nepal</a></p>
+<p>Weekend post: <a href="../week.html">This week in Nepal money</a> (captions: <a href="week.txt">English</a>, <a href="week.ne.txt">नेपाली</a>).</p>
 {pic}{box("English caption", en, 1)}{box("नेपाली क्याप्सन", ne, 2)}
 <script>document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>{{const t=document.getElementById(b.dataset.copy);
 t.select();(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).then(()=>b.textContent='Copied',()=>document.execCommand('copy'))}})</script>
