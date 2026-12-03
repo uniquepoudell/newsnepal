@@ -37,13 +37,17 @@ Rank by: more readers or more income per hour of work. Keep each item small enou
    read the build log line `topics:` to see which topics are thin and tune their words; then single story pages.
 2. **SEO basics on every page.** Open Graph and Twitter card tags with the story or topic picture, canonical
    URLs, JSON-LD (`NewsArticle` list / `WebSite` with search), and a better `<title>` and description per page.
-3. **Daily email digest, ready to switch on.** (2026-11-29: Morning Brew grew mostly through a reader referral
-   program and earns from sponsors in the email; plan a simple "share with a friend" line in the digest.) Build the digest HTML and RSS-to-email feed and a signup box that
-   stays hidden until the owner picks a provider (Buttondown, MailerLite or Beehiiv free tier). List the signup
-   in `INCOME.md`. An email list is the strongest income asset a small news site can own.
+3. ~~**Daily email digest, ready to switch on.**~~ Done 2026-12-03 (PR #26, `scripts/digest.py`, own workflow step
+   before PWA): `digest.html` + `digest.ne.html` "Today in Nepal money" (NRB buying rates for the 7 corridor
+   currencies, top 8 Nepal + 3 crypto stories of the last 24 hours, max 2 per publisher) and `digest.xml`, an
+   RSS-to-email feed with one item per Nepal day from 06:00 NPT, 14 days kept. Signup button hidden until the owner
+   sets the repo variable `NEWSLETTER_SIGNUP_URL`. **Next:** once PR #20 merges, link the digest from the footer
+   and home page; add a "forward this to a friend" line to each email (Morning Brew idea); sponsor line in the email
+   once there are subscribers.
 4. **Speed.** Lazy-load images below the fold, set width and height on images, inline the critical CSS, and
    keep each page small. Record before and after page sizes in `log.md`.
-5. **"Most read" and "Today in 60 seconds".** A short daily summary block at the top (headline list, rates,
+5. **"Most read" and "Today in 60 seconds".** (2026-12-03: the 60-second digest page now exists, see 3; left: a block
+   on the home page, needs `build.py`.) A short daily summary block at the top (headline list, rates,
    NEPSE move) that is easy to share on Facebook and Viber, with a share-image card.
 6. ~~**PWA.**~~ Done 2026-12-02 (PR #25, `scripts/pwa.py`, last workflow step): `manifest.webmanifest` (icons
    192/512/maskable from our own logo mark, shortcuts to Rates, AUD to NPR, Visa), network-first `sw.js` that saves
@@ -58,6 +62,7 @@ Rank by: more readers or more income per hour of work. Keep each item small enou
     2026-11-26 build: SBS Nepali keeps 1 of 69 and "Nepali news: Australia visa" 0 of 3; check their keyword match.
 
 ## Done
+- 2026-12-03: Daily email digest page + RSS-to-email feed, signup switch (PR #26).
 - 2026-12-02: Add to home screen + offline reading (PWA) on every page (PR #25).
 - 2026-12-01: Topic pages for search (NEPSE, NRB, remittance, IPO, Bitcoin, student visa) + topics index (PR #24).
 - 2026-11-30: Weekly "This week in Nepal money" pages and weekend captions (PR #23).
