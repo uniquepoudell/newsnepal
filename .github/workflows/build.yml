@@ -38,6 +38,7 @@ jobs:
           python tests/test_weekly.py
           python tests/test_topics.py
           python tests/test_pwa.py
+          python tests/test_digest.py
 
       - name: Install the Claude API client (for Nepali translation)
         run: pip install --quiet anthropic pillow
@@ -71,6 +72,15 @@ jobs:
         env:
           SITE_BASE_URL: ${{ vars.CUSTOM_DOMAIN != '' && format('https://{0}', vars.CUSTOM_DOMAIN) || steps.pages.outputs.base_url }}
         run: python scripts/topics.py --out public
+
+      # "Today in Nepal money": digest.html (+ Nepali) and digest.xml, an RSS-to-email feed a newsletter
+      # service can send each morning. The signup button stays hidden until you set the NEWSLETTER_SIGNUP_URL
+      # variable (Settings > Secrets and variables > Actions > Variables) to your Buttondown/MailerLite/Beehiiv page.
+      - name: Make the daily email digest
+        env:
+          SITE_BASE_URL: ${{ vars.CUSTOM_DOMAIN != '' && format('https://{0}', vars.CUSTOM_DOMAIN) || steps.pages.outputs.base_url }}
+          NEWSLETTER_SIGNUP_URL: ${{ vars.NEWSLETTER_SIGNUP_URL }}
+        run: python scripts/digest.py --out public
 
       # Last step before upload: "Add to Home screen" manifest, offline reading (service worker) on every page.
       - name: Add home screen and offline reading

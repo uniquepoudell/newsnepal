@@ -7,7 +7,7 @@ only the owner can do (signups and payouts must be in the owner's name).
 | # | Income source | Status | Claude does | Owner does |
 |---|---|---|---|---|
 | 1 | Direct support (Stripe) | Live on Support button since 2026-11-26 | Places the button well, thanks page | Nothing |
-| 2 | Email digest + sponsors in it | Planned (ROADMAP 3) | Builds digest and signup box | Picks provider and signs up (free) |
+| 2 | Email digest + sponsors in it | Ready to switch on since 2026-12-03 (PR #26): `digest.html` and RSS-to-email feed `digest.xml` | Builds the digest every hour, shows the signup button once the variable is set | Picks provider, signs up (free), connects the feed, sets `NEWSLETTER_SIGNUP_URL` |
 | 3 | Remittance affiliate links (Remitly, Wise) via GorkhaPay | GorkhaPay applying; News Nepal `rates.html` sends senders to the GorkhaPay comparison since 2026-11-26 | Adds links where money transfer fits | Signs up to the partner programs |
 | 4 | Display ads (Google AdSense) | Waiting on own domain | `adsense` id already supported in config | Gets the domain, applies to AdSense |
 | 5 | Sponsored cards and "Advertise" page | Planned (ROADMAP 8) | Builds slot and page | Agrees deals, sends Stripe invoices |
@@ -20,7 +20,11 @@ selling readers' data, spammy popups.
 
 ## Waiting on owner (in order of value)
 1. Buy and point a normal domain (.com or .com.np) at the site: see `DOMAIN.md`. Needed for AdSense and SEO.
-2. Pick an email provider and add its signup form id when ROADMAP 3 ships.
+2. Switch on the email digest (free, about 10 minutes, after PR #26 is merged): sign up to Buttondown, MailerLite or
+   Beehiiv (all have a free tier with RSS-to-email); create an RSS-to-email automation from
+   `https://uniquepoudell.github.io/newsnepal/digest.xml` (send daily, one email per new item); then in GitHub go to
+   Settings > Secrets and variables > Actions > Variables and add `NEWSLETTER_SIGNUP_URL` = your public signup
+   page link (must start with https://). The signup button appears on `digest.html` at the next hourly build.
 3. Sign up to Remitly and Wise partner programs (also helps GorkhaPay).
 4. Optional: `ANTHROPIC_API_KEY` repo secret for Nepali translations.
 5. Optional, free: post the daily share card from https://uniquepoudell.github.io/newsnepal/share/ to your own
