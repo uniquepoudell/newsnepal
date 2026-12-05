@@ -22,10 +22,10 @@ Rank by: more readers or more income per hour of work. Keep each item small enou
     (noindex). No NEPSE line yet: no official NEPSE number source wired in. Built by `scripts/share_card.py` as a
     separate workflow step, so it never touches `build.py`.
     **Next:** link `/share/` from the footer or About page once PR #20 (citizenship page, touches `build.py`) merges.
-0d. **"This week in Nepal money" weekly page (idea from SBS Nepali's "Last 7 days in Nepal", 2026-11-29).** A dated
-    page each Sunday (`week-YYYY-MM-DD.html`): 7-day NRB rate change for the corridor currencies (from
-    `rates-history.json`) plus the week's top Nepal money stories with links. Good for search, and a second share
-    card for the weekend. Needs `build.py`, so start after PR #20 merges.
+0d. ~~**"This week in Nepal money" weekly page**~~ Done 2026-11-30 (PR #23): `week.html` (+ Nepali, last 7 days),
+    `week-YYYY-MM-DD.html` per past Nepal week (Sun to Sat), weekend captions `share/week.txt` / `week.ne.txt`, in the
+    sitemap. Built by `scripts/weekly.py` as its own workflow step. **Next:** link `week.html` from the nav or the
+    rates page once PR #20 merges (only `/share/` and the sitemap link to it today).
 0c. ~~**Sell what we already have.**~~ Done 2026-11-28 (PR #19): "Our checklists" box (A$5 each, links to the
     GorkhaPay sales pages) in the visa sidebar on all 8 visa pages and on `aud-to-npr.html`. Next step: a short
     in-story line under visa stories once topic/story pages exist (ROADMAP 1).
@@ -53,6 +53,7 @@ Rank by: more readers or more income per hour of work. Keep each item small enou
     2026-11-26 build: SBS Nepali keeps 1 of 69 and "Nepali news: Australia visa" 0 of 3; check their keyword match.
 
 ## Done
+- 2026-11-30: Weekly "This week in Nepal money" pages and weekend captions (PR #23).
 - 2026-11-29: Daily share card at `/share/` (picture + English and Nepali captions).
 - 2026-11-28: "Our checklists" product box on visa pages and AUD to NPR (PR #19).
 - 2026-11-27: Currency landing pages (`sar-to-npr.html` etc., PR #18).
