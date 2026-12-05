@@ -39,6 +39,7 @@ jobs:
           python tests/test_topics.py
           python tests/test_pwa.py
           python tests/test_digest.py
+          python tests/test_sitelinks.py
 
       - name: Install the Claude API client (for Nepali translation)
         run: pip install --quiet anthropic pillow
@@ -81,6 +82,13 @@ jobs:
           SITE_BASE_URL: ${{ vars.CUSTOM_DOMAIN != '' && format('https://{0}', vars.CUSTOM_DOMAIN) || steps.pages.outputs.base_url }}
           NEWSLETTER_SIGNUP_URL: ${{ vars.NEWSLETTER_SIGNUP_URL }}
         run: python scripts/digest.py --out public
+
+      # Footer "Explore" links to the week, topics, digest and rates-archive pages, plus share-picture tags
+      # (og:image = the daily share card) so links pasted into Facebook, Viber or WhatsApp show a picture.
+      - name: Add footer links and share tags
+        env:
+          SITE_BASE_URL: ${{ vars.CUSTOM_DOMAIN != '' && format('https://{0}', vars.CUSTOM_DOMAIN) || steps.pages.outputs.base_url }}
+        run: python scripts/sitelinks.py --out public
 
       # Last step before upload: "Add to Home screen" manifest, offline reading (service worker) on every page.
       - name: Add home screen and offline reading
