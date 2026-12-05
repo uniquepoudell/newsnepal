@@ -1,5 +1,6 @@
 # Learnings (newest at the top)
 
+- 2026-12-01: This run's session (like 2026-11-30's) was not allowed to merge PRs, even its own green ones, so PRs wait for the owner. Stack the next day's work on the waiting autopilot branch so the owner can merge them in order without conflicts in `build.yml` and `autopilot/`. Write thin pages (few stories) with `noindex` instead of skipping them, so links never break.
 - 2026-11-30: A post-build script can import `build.py` and call `page_shell` to get the full site header, nav and footer without editing `build.py`, so new page types can ship while another PR holds `build.py`. Sitemap entries can be appended to the built `sitemap.xml`.
 - 2026-11-29: When another open PR is changing `build.py`, ship features as separate scripts run as their own workflow step on the built `public/` folder (share card). Tests run before `pip install pillow`, so Pillow-dependent tests must pass without it too. NRB still drops the first 1-2 tries (DNS failure this time) but retries recovered 31 days.
 - 2026-11-27: NRB's forex API often drops or stalls a request from GitHub Actions (3 builds in a row on 2026-11-26/27), then works on the next try. Retry and keep the last saved NRB day rather than switching to market rates. Cloudflare Workers AI free tier (10,000 neurons/day) runs out within the day at hourly builds.

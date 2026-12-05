@@ -36,6 +36,7 @@ jobs:
           python tests/test_build.py
           python tests/test_share_card.py
           python tests/test_weekly.py
+          python tests/test_topics.py
 
       - name: Install the Claude API client (for Nepali translation)
         run: pip install --quiet anthropic pillow
@@ -63,6 +64,12 @@ jobs:
         env:
           SITE_BASE_URL: ${{ vars.CUSTOM_DOMAIN != '' && format('https://{0}', vars.CUSTOM_DOMAIN) || steps.pages.outputs.base_url }}
         run: python scripts/weekly.py --out public
+
+      # Topic pages for search: topic-nepse.html, topic-nrb.html ... and topics.html (+ Nepali).
+      - name: Make the topic pages
+        env:
+          SITE_BASE_URL: ${{ vars.CUSTOM_DOMAIN != '' && format('https://{0}', vars.CUSTOM_DOMAIN) || steps.pages.outputs.base_url }}
+        run: python scripts/topics.py --out public
 
       - uses: actions/upload-pages-artifact@v3
         with:

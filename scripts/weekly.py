@@ -50,6 +50,7 @@ TEXT = {
         "older_h": "Earlier weeks",
         "live_link": "This week",
         "rates_link": "Today's NRB rates",
+        "topics_link": "News by topic",
         "send_h": "Sending money to Nepal from Australia?",
         "send_p": "Compare what Remitly, Wise, Western Union and others deliver in rupees before you send.",
         "send_btn": "Compare transfer services",
@@ -79,6 +80,7 @@ TEXT = {
         "older_h": "अघिल्ला हप्ताहरू",
         "live_link": "यो हप्ता",
         "rates_link": "आजको राष्ट्र बैंक दर",
+        "topics_link": "विषयअनुसार समाचार",
         "send_h": "अस्ट्रेलियाबाट नेपाल पैसा पठाउँदै हुनुहुन्छ?",
         "send_p": "पठाउनुअघि Remitly, Wise, Western Union र अरूले रुपैयाँमा कति दिन्छन् तुलना गर्नुहोस्।",
         "send_btn": "सेवाहरू तुलना गर्नुहोस्",
@@ -224,7 +226,8 @@ def render(cfg: dict, w: dict, stories: list[dict], lang: str, *, base_name: str
     s = cfg["site"]
     start, end = w["start"].isoformat(), w["end"].isoformat()
     parts = [f'<p class="crumbs"><a href="{page_file("rates", lang)}">{x["rates_link"]}</a>'
-             + (f' · <a href="{page_file("week", lang)}">{x["live_link"]}</a>' if base_name != "week" else "") + '</p>',
+             + (f' · <a href="{page_file("week", lang)}">{x["live_link"]}</a>' if base_name != "week" else "")
+             + f' · <a href="{page_file("topics", lang)}">{x["topics_link"]}</a></p>',
              f'<h1>{x["h1"]}</h1><p class="updated">{x["sub"].format(start=esc(start), end=esc(end))}</p>']
     ld = lead(w, lang)
     if ld:

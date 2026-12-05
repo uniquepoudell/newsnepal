@@ -29,9 +29,12 @@ Rank by: more readers or more income per hour of work. Keep each item small enou
 0c. ~~**Sell what we already have.**~~ Done 2026-11-28 (PR #19): "Our checklists" box (A$5 each, links to the
     GorkhaPay sales pages) in the visa sidebar on all 8 visa pages and on `aud-to-npr.html`. Next step: a short
     in-story line under visa stories once topic/story pages exist (ROADMAP 1).
-1. **Story and topic pages for search traffic.** Topic pages (`/topic/nepse.html`, `/topic/nrb.html`,
-   `/topic/bitcoin.html`, `/topic/student-visa.html`…) with their own title, description, intro paragraph and the
-   matching stories. Add them to the sitemap and nav. Search engines rank pages, not one long home page.
+1. **Story and topic pages for search traffic.** Topic pages done 2026-12-01 (PR #24, `scripts/topics.py`, own
+   workflow step): `topic-nepse`, `topic-nrb`, `topic-remittance`, `topic-ipo`, `topic-bitcoin`,
+   `topic-student-visa` (+ `.ne.html`) and `topics.html`, each with its own title, description, intro, stories,
+   CollectionPage JSON-LD; pages with fewer than 3 stories are `noindex` and left out of the sitemap.
+   **Next:** add "Topics" to the main nav and topic links under the home page chips once PR #20 frees `build.py`;
+   read the build log line `topics:` to see which topics are thin and tune their words; then single story pages.
 2. **SEO basics on every page.** Open Graph and Twitter card tags with the story or topic picture, canonical
    URLs, JSON-LD (`NewsArticle` list / `WebSite` with search), and a better `<title>` and description per page.
 3. **Daily email digest, ready to switch on.** (2026-11-29: Morning Brew grew mostly through a reader referral
@@ -53,6 +56,7 @@ Rank by: more readers or more income per hour of work. Keep each item small enou
     2026-11-26 build: SBS Nepali keeps 1 of 69 and "Nepali news: Australia visa" 0 of 3; check their keyword match.
 
 ## Done
+- 2026-12-01: Topic pages for search (NEPSE, NRB, remittance, IPO, Bitcoin, student visa) + topics index (PR #24).
 - 2026-11-30: Weekly "This week in Nepal money" pages and weekend captions (PR #23).
 - 2026-11-29: Daily share card at `/share/` (picture + English and Nepali captions).
 - 2026-11-28: "Our checklists" product box on visa pages and AUD to NPR (PR #19).
