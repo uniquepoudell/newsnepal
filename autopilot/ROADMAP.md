@@ -45,8 +45,10 @@ Rank by: more readers or more income per hour of work. Keep each item small enou
    keep each page small. Record before and after page sizes in `log.md`.
 5. **"Most read" and "Today in 60 seconds".** A short daily summary block at the top (headline list, rates,
    NEPSE move) that is easy to share on Facebook and Viber, with a share-image card.
-6. **PWA.** Manifest and a small service worker so readers can add the site to their home screen and read the
-   last version offline.
+6. ~~**PWA.**~~ Done 2026-12-02 (PR #25, `scripts/pwa.py`, last workflow step): `manifest.webmanifest` (icons
+   192/512/maskable from our own logo mark, shortcuts to Rates, AUD to NPR, Visa), network-first `sw.js` that saves
+   up to 80 pages/pictures for offline reading, bilingual `offline.html`, links added to every page. **Next:** a
+   small "Add News Nepal to your home screen" line on the rates and corridor pages once `build.py` is free.
 7. **NEPSE and rates widgets.** A daily NEPSE index line and NRB rate table page (from official sources only),
    good for search ("NRB exchange rate today", "NEPSE today").
 8. **Sponsor slot.** A clearly labelled "Sponsored" card in the feed and on topic pages, empty until the owner
@@ -56,6 +58,7 @@ Rank by: more readers or more income per hour of work. Keep each item small enou
     2026-11-26 build: SBS Nepali keeps 1 of 69 and "Nepali news: Australia visa" 0 of 3; check their keyword match.
 
 ## Done
+- 2026-12-02: Add to home screen + offline reading (PWA) on every page (PR #25).
 - 2026-12-01: Topic pages for search (NEPSE, NRB, remittance, IPO, Bitcoin, student visa) + topics index (PR #24).
 - 2026-11-30: Weekly "This week in Nepal money" pages and weekend captions (PR #23).
 - 2026-11-29: Daily share card at `/share/` (picture + English and Nepali captions).
