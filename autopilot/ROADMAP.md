@@ -42,6 +42,11 @@ Rank by: more readers or more income per hour of work. Keep each item small enou
    sitemap reached before). Canonical + hreflang were already there. **Next:** a per-page picture (topic or story
    image) instead of the share card, JSON-LD `WebSite` with search on the home page, better titles; most need
    `build.py`, so wait for PR #20.
+2b. **"Nepal money today" hub page** (idea from Hamro Patro, 2026-12-06). One page, EN/NE, linking today's NRB
+    rates, the corridor pages, the digest, this week and the topic pages, so readers and Google find them in one
+    place. Post-build step, like `sitelinks.py`.
+2c. **Gold price news topic** (2026-12-06). `topic-gold` (+ `.ne`) from gold/silver per tola stories we already
+    collect; never publish our own rate number unless read from an official source that run.
 3. ~~**Daily email digest, ready to switch on.**~~ Done 2026-12-03 (PR #26, `scripts/digest.py`, own workflow step
    before PWA): `digest.html` + `digest.ne.html` "Today in Nepal money" (NRB buying rates for the 7 corridor
    currencies, top 8 Nepal + 3 crypto stories of the last 24 hours, max 2 per publisher) and `digest.xml`, an

@@ -25,3 +25,13 @@ Study ideas, never copy content, images or branding. Add dated notes under each.
   - News seen for GorkhaPay: ICT Frame headline that Hamro Patro has an Australian remittance licence
     (https://ictframe.com/?p=86225). Not checked further; passed on as a lead only.
   Not taken: any wording, layout, logos or pictures.
+- 2026-12-06 (weekly study, web search result titles and URLs only; no content copied):
+  - Hamro Patro keeps one simple page per money need: forex (https://www.hamropatro.com/forex), gold
+    (https://www.hamropatro.com/gold) and share market (https://www.hamropatro.com/en/share-market). Idea taken: a
+    single "Nepal money today" hub page linking our rates, corridor, digest, week and topic pages (ROADMAP 2b).
+  - nepsetrading.com publishes one dated page per trading day ("nepse live market summary 2026-11-25 ..."), the same
+    dated-page pattern as our `rates-YYYY-MM-DD.html`. Confirms ROADMAP 7 once an official NEPSE source is wired in.
+  - Gold: ShareSansar, Myrepublica and B360 write a daily news story on the FENEGOSIDA gold price per tola; no
+    official machine-readable source found in search. Idea taken: a `topic-gold` page from gold-price stories we
+    already collect (ROADMAP 2c), instead of scraping a rate.
+  Not taken: any wording, layout, logos or pictures.
