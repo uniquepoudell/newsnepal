@@ -21,11 +21,12 @@ Rank by: more readers or more income per hour of work. Keep each item small enou
     AUD, USD, SAR, QAR, AED, MYR, KRW + 3 headlines), `share/today.txt`, `share/today.ne.txt`, `share/index.html`
     (noindex). No NEPSE line yet: no official NEPSE number source wired in. Built by `scripts/share_card.py` as a
     separate workflow step, so it never touches `build.py`.
-    **Next:** link `/share/` from the footer or About page once PR #20 (citizenship page, touches `build.py`) merges.
+    **Next:** link `/share/` from the About page once PR #20 (citizenship page, touches `build.py`) merges. Since
+    2026-12-05 `share/today.png` is also every page's `og:image` (see 2).
 0d. ~~**"This week in Nepal money" weekly page**~~ Done 2026-11-30 (PR #23): `week.html` (+ Nepali, last 7 days),
     `week-YYYY-MM-DD.html` per past Nepal week (Sun to Sat), weekend captions `share/week.txt` / `week.ne.txt`, in the
-    sitemap. Built by `scripts/weekly.py` as its own workflow step. **Next:** link `week.html` from the nav or the
-    rates page once PR #20 merges (only `/share/` and the sitemap link to it today).
+    sitemap. Built by `scripts/weekly.py` as its own workflow step. 2026-12-05: linked from every page's footer
+    ("Explore" line, `scripts/sitelinks.py`). **Next:** a nav link once PR #20 merges.
 0c. ~~**Sell what we already have.**~~ Done 2026-11-28 (PR #19): "Our checklists" box (A$5 each, links to the
     GorkhaPay sales pages) in the visa sidebar on all 8 visa pages and on `aud-to-npr.html`. Next step: a short
     in-story line under visa stories once topic/story pages exist (ROADMAP 1).
@@ -35,14 +36,23 @@ Rank by: more readers or more income per hour of work. Keep each item small enou
    CollectionPage JSON-LD; pages with fewer than 3 stories are `noindex` and left out of the sitemap.
    **Next:** add "Topics" to the main nav and topic links under the home page chips once PR #20 frees `build.py`;
    read the build log line `topics:` to see which topics are thin and tune their words; then single story pages.
-2. **SEO basics on every page.** Open Graph and Twitter card tags with the story or topic picture, canonical
-   URLs, JSON-LD (`NewsArticle` list / `WebSite` with search), and a better `<title>` and description per page.
+2. **SEO basics on every page.** 2026-12-05 (`scripts/sitelinks.py`, own workflow step before PWA): every page
+   now gets `og:site_name`, `og:locale`, `og:url`, `og:image` (the daily share card, 1080x1080) and a Twitter
+   `summary` card, plus a footer "Explore" line to week, topics, digest and rates archive (pages that only the
+   sitemap reached before). Canonical + hreflang were already there. **Next:** a per-page picture (topic or story
+   image) instead of the share card, JSON-LD `WebSite` with search on the home page, better titles; most need
+   `build.py`, so wait for PR #20.
+2b. **"Nepal money today" hub page** (idea from Hamro Patro, 2026-12-06). One page, EN/NE, linking today's NRB
+    rates, the corridor pages, the digest, this week and the topic pages, so readers and Google find them in one
+    place. Post-build step, like `sitelinks.py`.
+2c. **Gold price news topic** (2026-12-06). `topic-gold` (+ `.ne`) from gold/silver per tola stories we already
+    collect; never publish our own rate number unless read from an official source that run.
 3. ~~**Daily email digest, ready to switch on.**~~ Done 2026-12-03 (PR #26, `scripts/digest.py`, own workflow step
    before PWA): `digest.html` + `digest.ne.html` "Today in Nepal money" (NRB buying rates for the 7 corridor
    currencies, top 8 Nepal + 3 crypto stories of the last 24 hours, max 2 per publisher) and `digest.xml`, an
    RSS-to-email feed with one item per Nepal day from 06:00 NPT, 14 days kept. Signup button hidden until the owner
-   sets the repo variable `NEWSLETTER_SIGNUP_URL`. **Next:** once PR #20 merges, link the digest from the footer
-   and home page; add a "forward this to a friend" line to each email (Morning Brew idea); sponsor line in the email
+   sets the repo variable `NEWSLETTER_SIGNUP_URL`. Footer link done 2026-12-05. **Next:** once PR #20 merges,
+   link the digest from the home page; add a "forward this to a friend" line to each email (Morning Brew idea); sponsor line in the email
    once there are subscribers.
 4. **Speed.** Lazy-load images below the fold, set width and height on images, inline the critical CSS, and
    keep each page small. Record before and after page sizes in `log.md`.
