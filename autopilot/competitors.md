@@ -35,3 +35,13 @@ Study ideas, never copy content, images or branding. Add dated notes under each.
     official machine-readable source found in search. Idea taken: a `topic-gold` page from gold-price stories we
     already collect (ROADMAP 2c), instead of scraping a rate.
   Not taken: any wording, layout, logos or pictures.
+- 2026-12-13 (weekly study, web search result titles and URLs only; no content copied):
+  - SEBON publishes its IPO pipeline as PDFs (e.g. https://www.sebon.gov.np/uploads/2026/08/18/UIXo1bw9PmRRsW6m0MoGm7w2PsbOXzoibr0En6sd.pdf),
+    and ShareSansar keeps an "IPO/FPO news" events category (https://www.sharesansar.com/events/category/ipo-fpo-news).
+    Idea kept for ROADMAP 0a "IPO calendar": build it from IPO stories we already collect plus a link to SEBON's
+    official list, not by scraping a third-party calendar.
+  - SBS Nepali runs a recurring "Nepali community events update: what's happening around Australia?" episode
+    (e.g. https://www.sbs.com.au/language/nepali/en/podcast-episode/commevents-131225/igf7jn7bn); NepaliPage
+    (https://nepalipage.com/) is an Australian Nepali community and business site. Idea noted (not ranked high):
+    a diaspora "events" line in the weekly page later, linking out only.
+  Not taken: any wording, layout, logos or pictures.
