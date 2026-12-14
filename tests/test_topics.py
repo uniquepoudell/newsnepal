@@ -30,6 +30,11 @@ ITEMS = [
     it("Bitcoin miners in Texas", cat="global"),                       # Bitcoin page is crypto only
     it("Hydropower IPO opens Sunday", title_ne="जलविद्युत् आईपीओ आइतबारदेखि"),
     it("bad item without link", link=""),
+    it("Gold price rises by Rs 1,200 per tola", when="2026-11-30T07:00:00+00:00"),
+    it("सुनको मूल्य घट्यो", when="2026-11-29T07:00:00+00:00"),            # Nepali gold phrase
+    it("अदालतमा सुनुवाइ सकियो"),                                         # 'hearing' starts with सुन: no match
+    it("Goldman Sachs raises forecast"),                                  # whole word only
+    it("Gold hits record in London", cat="global"),                       # gold page is Nepal only
 ]
 VISA = [it("Student visa fees rise again", cat="visa", src="SBS Nepali"),
         it("New cap on international students", cat="visa"),
@@ -52,6 +57,7 @@ with tempfile.TemporaryDirectory() as tmp:
     assert c["bitcoin"] == 2, c          # crypto category only
     assert c["ipo"] == 1, c
     assert c["student-visa"] == 2, c     # reads visa-items.json
+    assert c["gold"] == 2, c             # Nepal only, whole word, no false Nepali match
 
     for t in topics.TOPICS:
         for name in (f"topic-{t['id']}.html", f"topic-{t['id']}.ne.html"):

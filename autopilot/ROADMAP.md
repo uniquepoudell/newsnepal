@@ -45,8 +45,9 @@ Rank by: more readers or more income per hour of work. Keep each item small enou
 2b. **"Nepal money today" hub page** (idea from Hamro Patro, 2026-12-06). One page, EN/NE, linking today's NRB
     rates, the corridor pages, the digest, this week and the topic pages, so readers and Google find them in one
     place. Post-build step, like `sitelinks.py`.
-2c. **Gold price news topic** (2026-12-06). `topic-gold` (+ `.ne`) from gold/silver per tola stories we already
-    collect; never publish our own rate number unless read from an official source that run.
+2c. ~~**Gold price news topic**~~ Done 2026-12-14: `topic-gold` (+ `.ne`) in `scripts/topics.py`, Nepal stories only,
+    whole-word English match and Nepali phrases (`सुनको`, `सुनचाँदी`, `तोला`; plain `सुन` left out because it also starts
+    `सुनुवाइ`). No price number of our own. **Next:** read the `topics:` build log line for the gold count.
 3. ~~**Daily email digest, ready to switch on.**~~ Done 2026-12-03 (PR #26, `scripts/digest.py`, own workflow step
    before PWA): `digest.html` + `digest.ne.html` "Today in Nepal money" (NRB buying rates for the 7 corridor
    currencies, top 8 Nepal + 3 crypto stories of the last 24 hours, max 2 per publisher) and `digest.xml`, an
@@ -72,6 +73,7 @@ Rank by: more readers or more income per hour of work. Keep each item small enou
     2026-11-26 build: SBS Nepali keeps 1 of 69 and "Nepali news: Australia visa" 0 of 3; check their keyword match.
 
 ## Done
+- 2026-12-14: Gold and silver price topic page (EN/NE). Build green again after PR #27 merged (red 2026-12-06 to 12-14).
 - 2026-12-03: Daily email digest page + RSS-to-email feed, signup switch (PR #26).
 - 2026-12-02: Add to home screen + offline reading (PWA) on every page (PR #25).
 - 2026-12-01: Topic pages for search (NEPSE, NRB, remittance, IPO, Bitcoin, student visa) + topics index (PR #24).

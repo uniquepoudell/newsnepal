@@ -1,5 +1,6 @@
 # Learnings (newest at the top)
 
+- 2026-12-14: Merge of PR #27 went through this run after 8 blocked days, ending a red build that started 2026-12-06. Keep trying the merge first each run. Nepali topic words are substring matches, so avoid short roots like `सुन` (gold) that start other words; use the phrases stories use (`सुनको`, `सुनचाँदी`).
 - 2026-12-06: Tests that build from fixture feeds with fixed dates expire once the dates pass the build's age cutoff (10 days), and because the workflow runs tests before building, an expired test stops the whole live site from updating. Date fixtures relative to the run (yesterday) instead.
 - 2026-12-05: Until now no page set `og:image`, so a News Nepal link shared on Facebook, Viber or WhatsApp showed no picture. The daily share card (absolute URL from `SITE_BASE_URL`) is a cheap default; a post-build step can add head tags and footer links to every page without touching `build.py`. Pages built only by later steps (week, topics, digest) had no inbound links except the sitemap.
 - 2026-12-04: Stacking daily PRs while merges are blocked only grows the review queue (4 PRs, 5 days, no live change). When the queue holds 3+ unmerged autopilot PRs, stop adding features and ask the owner to merge first.
