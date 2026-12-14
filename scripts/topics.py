@@ -104,6 +104,27 @@ TOPICS = [
         "tools": ["rates"],
     },
     {
+        "id": "gold", "file": "items.json", "cat": "nepal",
+        # Nepali words are matched anywhere in the text, so plain "सुन" (gold) is left out: it is also the start
+        # of "सुनुवाइ" (hearing) and "सुनाए" (told). Use the phrases gold-price stories actually use.
+        "words": ["gold", "gold price", "silver price", "tola", "bullion", "fenegosida",
+                  "सुनको", "सुन चाँदी", "सुनचाँदी", "चाँदीको", "तोला"],
+        "en": {"name": "Gold and silver prices",
+               "title": "Gold price in Nepal today: gold and silver news",
+               "desc": "The latest news on gold and silver prices in Nepal (per tola) from Nepali business publishers, collected every hour with links to the full stories.",
+               "intro": "News about gold and silver prices in Nepal. The official daily price per tola is set by the "
+                        "Federation of Nepal Gold and Silver Dealers' Association (FENEGOSIDA); the stories below "
+                        "report it and explain the moves. We do not publish a price of our own. This is news, not "
+                        "investment advice."},
+        "ne": {"name": "सुन र चाँदीको मूल्य",
+               "title": "आज नेपालमा सुनको मूल्य: सुन चाँदी समाचार",
+               "desc": "नेपाली व्यावसायिक सञ्चारमाध्यमका नेपालमा सुन र चाँदीको मूल्य (प्रति तोला) सम्बन्धी ताजा समाचार, हरेक घण्टा संकलन।",
+               "intro": "नेपालमा सुन र चाँदीको मूल्यसम्बन्धी समाचार। प्रति तोला आधिकारिक दैनिक मूल्य नेपाल सुनचाँदी "
+                        "व्यवसायी महासंघले तोक्छ; तलका समाचारले त्यो मूल्य र उतारचढावको कारण बताउँछन्। हामी आफ्नै मूल्य "
+                        "प्रकाशित गर्दैनौं। यो समाचार मात्र हो, लगानी सल्लाह होइन।"},
+        "tools": ["rates", "week"],
+    },
+    {
         "id": "bitcoin", "file": "items.json", "cat": "crypto",
         "words": ["bitcoin", "btc", "बिटक्वाइन", "बिटकोइन"],
         "en": {"name": "Bitcoin",
@@ -141,8 +162,8 @@ TOPICS = [
 ]
 
 TEXT = {
-    "en": {"topics": "Topics", "topics_title": "News topics: NEPSE, NRB, remittance, IPO, Bitcoin, student visa",
-           "topics_desc": "Browse News Nepal by topic: NEPSE, Nepal Rastra Bank, remittance, IPOs, Bitcoin and the Australian student visa.",
+    "en": {"topics": "Topics", "topics_title": "News topics: NEPSE, NRB, remittance, IPO, gold price, Bitcoin, student visa",
+           "topics_desc": "Browse News Nepal by topic: NEPSE, Nepal Rastra Bank, remittance, IPOs, gold and silver prices, Bitcoin and the Australian student visa.",
            "topics_intro": "Pick a topic to see only the stories about it. Each page updates every hour.",
            "stories": "{n} stories", "latest": "Latest stories", "none": "No stories about this topic right now. "
            "We check every hour; see the home page for all the latest news.",
@@ -151,8 +172,8 @@ TEXT = {
                     "aud-to-npr": "AUD to NPR today", "sar-to-npr": "Saudi riyal to NPR", "qar-to-npr": "Qatari riyal to NPR",
                     "aed-to-npr": "UAE dirham to NPR", "myr-to-npr": "Malaysian ringgit to NPR",
                     "krw-to-npr": "Korean won to NPR", "visa": "Australia visa news", "check-agent": "Check your agent"}},
-    "ne": {"topics": "विषयहरू", "topics_title": "समाचार विषय: नेप्से, राष्ट्र बैंक, रेमिट्यान्स, आईपीओ, बिटक्वाइन, विद्यार्थी भिसा",
-           "topics_desc": "विषयअनुसार न्युज नेपाल हेर्नुहोस्: नेप्से, नेपाल राष्ट्र बैंक, रेमिट्यान्स, आईपीओ, बिटक्वाइन र अस्ट्रेलिया विद्यार्थी भिसा।",
+    "ne": {"topics": "विषयहरू", "topics_title": "समाचार विषय: नेप्से, राष्ट्र बैंक, रेमिट्यान्स, आईपीओ, सुनको मूल्य, बिटक्वाइन, विद्यार्थी भिसा",
+           "topics_desc": "विषयअनुसार न्युज नेपाल हेर्नुहोस्: नेप्से, नेपाल राष्ट्र बैंक, रेमिट्यान्स, आईपीओ, सुन चाँदीको मूल्य, बिटक्वाइन र अस्ट्रेलिया विद्यार्थी भिसा।",
            "topics_intro": "विषय छान्नुहोस् र त्यससम्बन्धी समाचार मात्र हेर्नुहोस्। हरेक पेज हरेक घण्टा अपडेट हुन्छ।",
            "stories": "{n} समाचार", "latest": "ताजा समाचार", "none": "अहिले यो विषयमा समाचार छैन। हामी हरेक घण्टा जाँच्छौं; "
            "सबै ताजा समाचारका लागि गृहपृष्ठ हेर्नुहोस्।",
