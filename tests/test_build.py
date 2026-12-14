@@ -7,7 +7,15 @@ sys.path.insert(0, str(HERE.parent / "scripts"))
 import build  # noqa: E402
 
 cfg = json.loads((HERE.parent / "config.json").read_text())
-fx = HERE / "fixtures"
+# The fixture feeds carry fixed dates, and the build drops stories older than max_age_days, so the
+# tests started failing once those dates aged out (2026-12-06). Copy them dated yesterday instead.
+from datetime import datetime as _dt, timedelta as _td, timezone as _tz
+_now = _dt.now(_tz.utc) - _td(days=1)  # yesterday, so never in the future
+fx = Path(tempfile.mkdtemp(prefix="nn-fixtures-"))
+for _f in (HERE / "fixtures").glob("*.xml"):
+    (fx / _f.name).write_text(_f.read_text(encoding="utf-8")
+                              .replace("Thu, 26 Nov 2026", _now.strftime("%a, %d %b %Y"))
+                              .replace("2026-11-26T", _now.strftime("%Y-%m-%dT")), encoding="utf-8")
 cfg["feeds"] = [
     {"name": "CryptoFeed", "url": (fx / "crypto.xml").as_uri(), "category": "crypto", "filter": False},
     {"name": "ShareSansar", "url": (fx / "google.xml").as_uri(), "category": "nepal", "filter": True, "_google": True},
