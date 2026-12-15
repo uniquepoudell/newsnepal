@@ -2,7 +2,8 @@
 
 Runs after share_card.py, weekly.py, topics.py and digest.py (so their pages exist) and before pwa.py. For every
 HTML page, once:
-  - adds an "Explore" line to the footer linking to the pages that only the sitemap reached so far: this week in
+  - adds an "Explore" line to the footer linking to the pages that only the sitemap reached so far: the Nepal money
+    today hub (money.html), this week in
     Nepal money (week.html), topics (topics.html), today's digest (digest.html) and the rates archive. English
     pages link to English pages and Nepali pages (*.ne.html) to Nepali ones; a link is added only when its page
     exists, so nothing ever points at a missing page.
@@ -29,6 +30,7 @@ SITE_NAME = "News Nepal"
 SHARE_IMAGE = "share/today.png"
 
 LINKS = [  # (page base name, English label, Nepali label)
+    ("money", "Nepal money today", "आजको नेपाल पैसा"),
     ("week", "This week in Nepal money", "यो हप्ता नेपालको पैसा"),
     ("topics", "Topics", "विषयहरू"),
     ("digest", "Today in 60 seconds", "आज ६० सेकेन्डमा"),
