@@ -6,7 +6,10 @@ digest.py) and writes:
                               its "<code>-to-npr" page), then links to the full rates table, past rates, today's
                               digest, this week, money news topics, the GorkhaPay transfer comparison and our
                               checklists
-and adds both pages to sitemap.xml.
+and adds both pages to sitemap.xml. It also puts a small "Nepal money today" box at the top of the home page's
+sidebar (index.html, index.ne.html): today's NRB buying rates, each linking to its corridor page, and links to the
+hub and the 60-second digest, so the money pages are one tap from the home page. The box is replaced, never
+duplicated, if the step runs twice.
 
 Why: the site has many useful money pages (rates, corridor pages, digest, week, topics) that readers and search
 engines mostly reach only through the sitemap. Idea from Hamro Patro's one-screen "utilities" hub (competitors.md,
@@ -57,6 +60,10 @@ TEXT = {
         "topics": "All topics",
         "fine": "News and information only, not financial or investment advice. Crypto trading is not legal in Nepal.",
         "official": "Official rates: Nepal Rastra Bank",
+        "box_h": "Nepal money today",
+        "box_rates": "NRB buying rate, {date}",
+        "box_hub": "All money pages",
+        "box_digest": "Today in 60 seconds",
     },
     "ne": {
         "title": "आजको नेपाल पैसा: राष्ट्र बैंक विनिमय दर, रेमिट्यान्स र अर्थ समाचार",
@@ -80,8 +87,14 @@ TEXT = {
         "topics": "सबै विषय",
         "fine": "समाचार र जानकारी मात्र, वित्तीय वा लगानी सल्लाह होइन। नेपालमा क्रिप्टो कारोबार कानुनी छैन।",
         "official": "आधिकारिक दर: नेपाल राष्ट्र बैंक",
+        "box_h": "आजको नेपाल पैसा",
+        "box_rates": "राष्ट्र बैंक खरिद दर, {date}",
+        "box_hub": "पैसासम्बन्धी सबै पेज",
+        "box_digest": "आज ६० सेकेन्डमा",
     },
 }
+
+BOX_START, BOX_END = "<!-- money-today -->", "<!-- /money-today -->"
 
 # Money topics only (topics.py ids); Bitcoin and student visa are left out of a rupee page on purpose.
 MONEY_TOPICS = [
@@ -150,6 +163,47 @@ def render(out: Path, cfg: dict, rates: list[dict], rates_date: str, lang: str) 
                       description=x["desc"], nav_as="rates")
 
 
+def home_box(out: Path, rates: list[dict], rates_date: str, lang: str) -> str:
+    """Sidebar box for the home page. Rates only from NRB (empty list hides the rate lines)."""
+    x = TEXT[lang]
+    parts = [f'<h3>{x["box_h"]}</h3>']
+    if rates:
+        rows = []
+        for r in rates:
+            href = page_file(build.corridor_page(r["code"]), lang)
+            label = esc(x["per"].format(unit=r["unit"], code=r["code"]))
+            label = f'<a href="{href}">{label}</a>' if (out / href).exists() else label
+            rows.append(f'<li>{label}: <b>Rs {_rs(r["buy"])}</b></li>')
+        parts.append(f'<ul class="links">{"".join(rows)}</ul>')
+        if rates_date:
+            parts.append(f'<p class="fine">{esc(x["box_rates"].format(date=rates_date))}</p>')
+    links = [f'<a href="{page_file(PAGE, lang)}">{x["box_hub"]} →</a>']
+    if (out / page_file("digest", lang)).exists():
+        links.append(f'<a href="{page_file("digest", lang)}">{x["box_digest"]} →</a>')
+    parts.append(f'<p>{" · ".join(links)}</p>')
+    return f'{BOX_START}<section class="box money-today">{"".join(parts)}</section>{BOX_END}'
+
+
+def add_home_box(out: Path, rates: list[dict], rates_date: str) -> int:
+    """Put the box first in the home page sidebar. Returns how many home pages got it."""
+    done = 0
+    for lang in build.LANGS:
+        f = out / page_file("index", lang)
+        if not f.exists():
+            continue
+        html = f.read_text("utf-8")
+        if BOX_START in html and BOX_END in html:
+            a = html.index(BOX_START)
+            html = html[:a] + html[html.index(BOX_END) + len(BOX_END):]
+        tag = '<aside class="side">'
+        if tag not in html:
+            continue
+        html = html.replace(tag, tag + home_box(out, rates, rates_date, lang), 1)
+        f.write_text(html, "utf-8")
+        done += 1
+    return done
+
+
 def _add_to_sitemap(out: Path, base: str, pages: list[str]) -> int:
     sm = out / "sitemap.xml"
     if not base or not sm.exists():
@@ -174,8 +228,10 @@ def make(out: Path, cfg: dict) -> dict:
         (out / name).write_text(render(out, cfg, rates, rates_date, lang), "utf-8")
         pages.append(name)
     added = _add_to_sitemap(out, cfg["site"].get("base_url", "").rstrip("/"), pages)
-    print(f"  hub: {len(rates)} NRB rates ({rates_date or 'none'}), {len(pages)} pages, {added} sitemap entries added")
-    return {"rates": rates, "rates_date": rates_date, "pages": pages}
+    home = add_home_box(out, rates, rates_date)
+    print(f"  hub: {len(rates)} NRB rates ({rates_date or 'none'}), {len(pages)} pages, {added} sitemap entries "
+          f"added, home box on {home} pages")
+    return {"rates": rates, "rates_date": rates_date, "pages": pages, "home": home}
 
 
 def main() -> None:

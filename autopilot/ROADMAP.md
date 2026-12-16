@@ -46,7 +46,10 @@ Rank by: more readers or more income per hour of work. Keep each item small enou
     sitelinks): `money.html` + `money.ne.html`, NRB buying rates for the 7 corridor currencies (each linking to its
     corridor page), links to rates, past rates, digest, week, the money topics (NEPSE, NRB, remittance, IPO, gold),
     the GorkhaPay comparison and our checklists; in the sitemap and first in every footer "Explore" line.
-    **Next:** put it in the main nav once PR #20 frees `build.py`.
+    2026-12-16: a "Nepal money today" box now sits first in the home page sidebar (EN/NE, added by `hub.py`): the 7
+    NRB buying rates linking to their corridor pages, plus links to `money.html` and the digest. This also covers
+    "link the digest from the home page" (3) and the rates part of "Today in 60 seconds" on the home page (5).
+    **Next:** put the hub in the main nav once PR #20 frees `build.py`.
 2c. ~~**Gold price news topic**~~ Done 2026-12-14: `topic-gold` (+ `.ne`) in `scripts/topics.py`, Nepal stories only,
     whole-word English match and Nepali phrases (`सुनको`, `सुनचाँदी`, `तोला`; plain `सुन` left out because it also starts
     `सुनुवाइ`). No price number of our own. 2026-12-14 17:34 UTC build: `gold 0` (page noindex until 3 stories). **Next:** if still 0 by
@@ -76,6 +79,7 @@ Rank by: more readers or more income per hour of work. Keep each item small enou
     2026-11-26 build: SBS Nepali keeps 1 of 69 and "Nepali news: Australia visa" 0 of 3; check their keyword match.
 
 ## Done
+- 2026-12-16: "Nepal money today" box on the home page sidebar (NRB rates, hub and digest links).
 - 2026-12-15: "Nepal money today" hub page (EN/NE) linking every money page, first in the footer Explore line.
 - 2026-12-14: Gold and silver price topic page (EN/NE). Build green again after PR #27 merged (red 2026-12-06 to 12-14).
 - 2026-12-03: Daily email digest page + RSS-to-email feed, signup switch (PR #26).
