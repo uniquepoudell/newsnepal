@@ -77,6 +77,42 @@ with tempfile.TemporaryDirectory() as tmp:
     mo = (out / "money.html").read_text("utf-8")
     assert 'class="foot-explore"' in mo and '<a href="money.html">' not in mo.split('class="foot-explore"')[1]
 
+# Home page sidebar box: first in the sidebar, NRB rates linking to corridor pages, hub + digest links,
+# replaced (not duplicated) when the step runs again.
+HOME = ('<html><head></head><body><main id="main" class="wrap"><div class="layout"><div class="feed"></div>'
+        '<aside class="side"><section class="box notice"><h3>n</h3></section></aside></div></main>'
+        '<footer><p>f</p></footer></body></html>')
+with tempfile.TemporaryDirectory() as tmp:
+    out = site(tmp, RATES, ["aud-to-npr.html", "aud-to-npr.ne.html", "digest.html"])
+    (out / "index.html").write_text(HOME, "utf-8")
+    (out / "index.ne.html").write_text(HOME, "utf-8")
+    r = hub.make(out, cfg)
+    assert r["home"] == 2, r
+    en = (out / "index.html").read_text("utf-8")
+    ne = (out / "index.ne.html").read_text("utf-8")
+    side = en.split('<aside class="side">')[1]
+    assert side.startswith(hub.BOX_START + '<section class="box money-today">'), "box goes first in the sidebar"
+    box = en.split(hub.BOX_START)[1].split(hub.BOX_END)[0]
+    assert "<h3>Nepal money today</h3>" in box
+    assert '<a href="aud-to-npr.html">1 AUD</a>: <b>Rs 89.50</b>' in box
+    assert "100 KRW: <b>Rs 9.80</b>" in box and 'href="krw-to-npr.html"' not in box, "no link to a missing page"
+    assert "EUR" not in box, "corridor currencies only"
+    assert "NRB buying rate, 2026-12-15" in box
+    assert 'href="money.html"' in box and 'href="digest.html"' in box
+    nbox = ne.split(hub.BOX_START)[1].split(hub.BOX_END)[0]
+    assert "आजको नेपाल पैसा" in nbox and 'href="money.ne.html"' in nbox and 'href="aud-to-npr.ne.html"' in nbox
+    assert 'href="digest.ne.html"' not in nbox and 'href="digest.html"' not in nbox, "digest link only if page exists"
+    assert '<section class="box notice">' in en, "existing sidebar kept"
+    hub.make(out, cfg)
+    en2 = (out / "index.html").read_text("utf-8")
+    assert en2.count("box money-today") == 1 and en2.count(hub.BOX_START) == 1, "runs twice, one box"
+    # NRB down: no rate numbers, links still there.
+    (out / "rates.json").write_text(json.dumps({"rates": [dict(x, src="market") for x in RATES]}))
+    hub.make(out, cfg)
+    box = (out / "index.html").read_text("utf-8").split(hub.BOX_START)[1].split(hub.BOX_END)[0]
+    assert "Rs " not in box and 'href="money.html"' in box
+    assert (out / "index.html").read_text("utf-8").count("box money-today") == 1
+
 # Market rates only (NRB down): no numbers of ours, a pointer to the rates page instead.
 with tempfile.TemporaryDirectory() as tmp:
     out = site(tmp, [dict(x, src="market") for x in RATES], [])

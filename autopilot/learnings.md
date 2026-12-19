@@ -1,5 +1,6 @@
 # Learnings (newest at the top)
 
+- 2026-12-16: The home page can be changed without `build.py` too: a later step inserts a marked block (`<!-- money-today -->`) right after `<aside class="side">` and strips the old block first, so reruns never duplicate it. Live build: gold topic still 0 stories; three Google News feeds hit HTTP 429 in the 06:59 UTC build.
 - 2026-12-15: `page_shell` always writes the site nav (Rates etc.), so a test that checks "no link to a missing page" must look inside `<main>` only. Build log 2026-12-14 17:34 UTC: feeds healthy (ShareSansar 35, NRB news 100, NEPSE news 86 kept), but `gold 0` stories and SBS Nepali keeps 2 of 100, "Nepali news: Australia visa" 0 of 1.
 - 2026-12-14: Merge of PR #27 went through this run after 8 blocked days, ending a red build that started 2026-12-06. Keep trying the merge first each run. Nepali topic words are substring matches, so avoid short roots like `सुन` (gold) that start other words; use the phrases stories use (`सुनको`, `सुनचाँदी`).
 - 2026-12-06: Tests that build from fixture feeds with fixed dates expire once the dates pass the build's age cutoff (10 days), and because the workflow runs tests before building, an expired test stops the whole live site from updating. Date fixtures relative to the run (yesterday) instead.
