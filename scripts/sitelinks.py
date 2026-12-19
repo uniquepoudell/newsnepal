@@ -11,6 +11,9 @@ HTML page, once:
     daily share card exists, og:image + twitter:card, so a link pasted into Facebook, Viber or WhatsApp shows a
     picture. Tags a page already has are left alone. og:url and og:image need the site's full address
     (SITE_BASE_URL); without it only the relative-safe tags are added.
+  - on the home pages (index.html, index.ne.html) only, when SITE_BASE_URL is set and the page has no WebSite
+    structured data yet: schema.org WebSite + Organization JSON-LD (site name, address, language, logo), which
+    helps Google show the site name and logo in results. No SearchAction: the site search is in-page only.
 
 Runs as its own workflow step so it never needs changes to build.py (another open PR is changing it).
 
@@ -20,6 +23,7 @@ from __future__ import annotations
 
 import argparse
 import html
+import json
 import os
 import re
 import sys
@@ -102,6 +106,26 @@ def meta_tags(out: Path, rel: str, head: str, base_url: str) -> str:
     return "".join(tags)
 
 
+HOME_PAGES = {"index.html": "en", "index.ne.html": "ne"}
+LOGO = "logo-mark.svg"
+
+
+def website_ld(out: Path, rel: str, head: str, base_url: str) -> str:
+    """WebSite + Organization JSON-LD for a home page, or "" (other pages, no base URL, or already present)."""
+    lang = HOME_PAGES.get(rel)
+    if not lang or not base_url or re.search(r'"@type"\s*:\s*"WebSite"', head):
+        return ""
+    org = {"@type": "Organization", "@id": f"{base_url}/#org", "name": SITE_NAME, "url": f"{base_url}/"}
+    if (out / LOGO).exists():
+        org["logo"] = f"{base_url}/{LOGO}"
+    site = {"@type": "WebSite", "@id": f"{base_url}/#website", "name": SITE_NAME,
+            "url": f"{base_url}/{'' if lang == 'en' else rel}", "inLanguage": "ne" if lang == "ne" else "en",
+            "publisher": {"@id": f"{base_url}/#org"}}
+    data = json.dumps({"@context": "https://schema.org", "@graph": [site, org]}, ensure_ascii=False)
+    data = data.replace("</", "<\\/")   # never close the script tag early
+    return f'<script type="application/ld+json">{data}</script>'
+
+
 def add_to_page(page: str, out: Path, rel: str, base_url: str) -> str:
     if MARK in page:
         return page
@@ -109,7 +133,7 @@ def add_to_page(page: str, out: Path, rel: str, base_url: str) -> str:
     head_end = low.find("</head>")
     if head_end < 0:
         return page
-    tags = meta_tags(out, rel, page[:head_end], base_url)
+    tags = meta_tags(out, rel, page[:head_end], base_url) + website_ld(out, rel, page[:head_end], base_url)
     page = page[:head_end] + MARK + tags + page[head_end:]
     nav = explore_html(out, rel)
     if nav:

@@ -72,10 +72,37 @@ with tempfile.TemporaryDirectory() as d:
     assert "foot-explore" not in sh and f"{BASE}/share/index.html" in sh
     assert (out / "fragment.html").read_text("utf-8") == "<p>no head here</p>"
 
+    # Home pages get WebSite + Organization structured data; other pages do not.
+    import json, re
+    def ld(page):
+        m = re.search(r'<script type="application/ld\+json">(.*?)</script>', page, re.S)
+        return json.loads(m.group(1)) if m else None
+    g = ld(en)["@graph"]
+    site = next(x for x in g if x["@type"] == "WebSite")
+    org = next(x for x in g if x["@type"] == "Organization")
+    assert site["url"] == f"{BASE}/" and site["inLanguage"] == "en" and site["name"] == "News Nepal"
+    assert "potentialAction" not in site, "no SearchAction: search is in-page only"
+    assert org["url"] == f"{BASE}/" and "logo" not in org, "no logo link when logo-mark.svg is missing"
+    gne = ld(ne)["@graph"]
+    assert next(x for x in gne if x["@type"] == "WebSite")["url"] == f"{BASE}/index.ne.html"
+    assert ld(wk) is None and ld(rates) is None, "only home pages"
+
     # Running twice changes nothing.
     snap = {p: p.read_bytes() for p in out.rglob("*.html")}
     r2 = sitelinks.run(out, BASE)
     assert r2["changed"] == 0 and all(p.read_bytes() == b for p, b in snap.items()), r2
+
+# Logo linked when it exists; a page that already has WebSite data is left alone.
+with tempfile.TemporaryDirectory() as d:
+    out = Path(d)
+    (out / "logo-mark.svg").write_text("<svg/>", "utf-8")
+    (out / "index.html").write_text(PAGE, "utf-8")
+    own = '<script type="application/ld+json">{"@type": "WebSite", "name": "own"}</script>'
+    (out / "index.ne.html").write_text(PAGE.replace("</head>", own + "</head>"), "utf-8")
+    sitelinks.run(out, BASE)
+    en = (out / "index.html").read_text("utf-8")
+    assert f'"logo": "{BASE}/logo-mark.svg"' in en
+    assert (out / "index.ne.html").read_text("utf-8").count("application/ld+json") == 1
 
 # Without the site address: no og:url / og:image (they must be absolute), still a twitter card and links.
 with tempfile.TemporaryDirectory() as d:
@@ -86,7 +113,7 @@ with tempfile.TemporaryDirectory() as d:
     (out / "share" / "today.png").write_bytes(b"\x89PNG")
     sitelinks.run(out, "")
     en = (out / "index.html").read_text("utf-8")
-    assert "og:url" not in en and "og:image" not in en
+    assert "og:url" not in en and "og:image" not in en and "ld+json" not in en
     assert en.count('name="twitter:card"') == 1 and 'href="topics.html"' in en
 
 # Without the share picture: no og:image.

@@ -39,9 +39,10 @@ Rank by: more readers or more income per hour of work. Keep each item small enou
 2. **SEO basics on every page.** 2026-12-05 (`scripts/sitelinks.py`, own workflow step before PWA): every page
    now gets `og:site_name`, `og:locale`, `og:url`, `og:image` (the daily share card, 1080x1080) and a Twitter
    `summary` card, plus a footer "Explore" line to week, topics, digest and rates archive (pages that only the
-   sitemap reached before). Canonical + hreflang were already there. **Next:** a per-page picture (topic or story
-   image) instead of the share card, JSON-LD `WebSite` with search on the home page, better titles; most need
-   `build.py`, so wait for PR #20.
+   sitemap reached before). Canonical + hreflang were already there. 2026-12-17: home pages (EN/NE) get
+   schema.org `WebSite` + `Organization` JSON-LD (name, address, language, logo) from `sitelinks.py`; no
+   SearchAction because search is in-page only. **Next:** a per-page picture (topic or story image) instead of the
+   share card, better titles; most need `build.py`, so wait for PR #20.
 2b. ~~**"Nepal money today" hub page**~~ Done 2026-12-15 (`scripts/hub.py`, own workflow step after digest, before
     sitelinks): `money.html` + `money.ne.html`, NRB buying rates for the 7 corridor currencies (each linking to its
     corridor page), links to rates, past rates, digest, week, the money topics (NEPSE, NRB, remittance, IPO, gold),
@@ -79,6 +80,7 @@ Rank by: more readers or more income per hour of work. Keep each item small enou
     2026-11-26 build: SBS Nepali keeps 1 of 69 and "Nepali news: Australia visa" 0 of 3; check their keyword match.
 
 ## Done
+- 2026-12-17: WebSite + Organization structured data on the home pages (EN/NE), for site name and logo in Google.
 - 2026-12-16: "Nepal money today" box on the home page sidebar (NRB rates, hub and digest links).
 - 2026-12-15: "Nepal money today" hub page (EN/NE) linking every money page, first in the footer Explore line.
 - 2026-12-14: Gold and silver price topic page (EN/NE). Build green again after PR #27 merged (red 2026-12-06 to 12-14).
