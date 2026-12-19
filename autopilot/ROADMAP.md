@@ -59,8 +59,9 @@ Rank by: more readers or more income per hour of work. Keep each item small enou
    before PWA): `digest.html` + `digest.ne.html` "Today in Nepal money" (NRB buying rates for the 7 corridor
    currencies, top 8 Nepal + 3 crypto stories of the last 24 hours, max 2 per publisher) and `digest.xml`, an
    RSS-to-email feed with one item per Nepal day from 06:00 NPT, 14 days kept. Signup button hidden until the owner
-   sets the repo variable `NEWSLETTER_SIGNUP_URL`. Footer link done 2026-12-05. **Next:** once PR #20 merges,
-   link the digest from the home page; add a "forward this to a friend" line to each email (Morning Brew idea); sponsor line in the email
+   sets the repo variable `NEWSLETTER_SIGNUP_URL`. Footer link done 2026-12-05. "Forward this to a friend" line in
+   each email done 2026-12-19 (points forwarded readers to the signup link once set, else to `digest.html`).
+   **Next:** once PR #20 merges, link the digest from the home page; sponsor line in the email
    once there are subscribers.
 4. **Speed.** Lazy-load images below the fold, set width and height on images, inline the critical CSS, and
    keep each page small. Record before and after page sizes in `log.md`.
@@ -80,6 +81,9 @@ Rank by: more readers or more income per hour of work. Keep each item small enou
     2026-11-26 build: SBS Nepali keeps 1 of 69 and "Nepali news: Australia visa" 0 of 3; check their keyword match.
 
 ## Done
+- 2026-12-19: "Forward this to a friend" line in every digest email (Morning Brew idea).
+- 2026-12-19: Home page "Nepal money today" sidebar box (PR #33) and WebSite + Organization JSON-LD on the home
+  pages (PR #34), merged after 3 days waiting; build+deploy green (run 50483766771, home box on 2 pages).
 - 2026-12-17: WebSite + Organization structured data on the home pages (EN/NE), for site name and logo in Google.
 - 2026-12-16: "Nepal money today" box on the home page sidebar (NRB rates, hub and digest links).
 - 2026-12-15: "Nepal money today" hub page (EN/NE) linking every money page, first in the footer Explore line.

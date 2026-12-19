@@ -84,6 +84,9 @@ with tempfile.TemporaryDirectory() as tmp:
     html = first.findtext("description")
     assert "NRB keeps policy rate unchanged" in html and "&lt;script&gt;" in html and "early" not in html
     assert first.findtext("link") == "https://example.org/news/digest.html"
+    # Forward-to-a-friend line; with no signup link yet, the forwarded reader is sent to the digest page.
+    assert "Forward this email" in html and 'Got this from a friend' in html, html
+    assert 'href="https://example.org/news/digest.html"' in html and "Get it free" not in html
     assert first.findtext("pubDate") == "Thu, 03 Dec 2026 00:15:00 +0000", first.findtext("pubDate")  # 06:00 NPT
 
     sm = (out / "sitemap.xml").read_text("utf-8")
@@ -97,6 +100,9 @@ with tempfile.TemporaryDirectory() as tmp:
     os.environ["NEWSLETTER_SIGNUP_URL"] = "https://buttondown.example/newsnepal"
     assert digest.make(out, cfg, NOW)["signup"]
     assert 'href="https://buttondown.example/newsnepal"' in (out / "digest.html").read_text("utf-8")
+    mail = next(ET.fromstring((out / "digest.xml").read_text("utf-8")).iter("item")).findtext("description")
+    assert 'Get it free every morning' in mail and 'href="https://buttondown.example/newsnepal"' in mail, mail
+    assert digest.forward_html("https://x.example/d", "https://s.example/\"><b>").count("<b>") == 0  # escaped
     os.environ.pop("NEWSLETTER_SIGNUP_URL")
 
     # Empty build (no stories, no NRB rates): pages still written, but no empty email goes out.
@@ -106,4 +112,4 @@ with tempfile.TemporaryDirectory() as tmp:
     assert res["feed"] == [] and (out / "digest.html").exists()
     assert "has not published rates" in (out / "digest.html").read_text("utf-8")
 
-print("OK: daily digest (page, RSS-to-email feed, signup hidden until set, empty-day guard)")
+print("OK: daily digest (page, RSS-to-email feed, signup hidden until set, forward line, empty-day guard)")
