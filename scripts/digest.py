@@ -66,6 +66,9 @@ TEXT = {
         "feed_title": "News Nepal: Today in Nepal money",
         "feed_item": "Today in Nepal money, {date}",
         "read_site": "Read on the website",
+        "forward": "Know someone who sends money home or follows NEPSE? Forward this email to them.",
+        "forwarded_signup": "Got this from a friend? <a href=\"{url}\">Get it free every morning</a>.",
+        "forwarded_page": "Got this from a friend? Today's digest is always at <a href=\"{url}\">{url}</a>.",
     },
     "ne": {
         "title": "आजको नेपाल पैसा: रुपैयाँको दर र मुख्य समाचार ६० सेकेन्डमा",
@@ -193,10 +196,18 @@ def render(cfg: dict, d: dict, lang: str, signup_url: str) -> str:
     return page.replace("</head>", head_feed + "\n</head>", 1)
 
 
-def feed_item(cfg: dict, d: dict, base: str) -> dict:
+def forward_html(link: str, signup: str = "") -> str:
+    """'Forward this to a friend' line for the email, with a way in for whoever receives the forward."""
+    x = TEXT["en"]
+    back = (x["forwarded_signup"].format(url=esc(signup)) if signup
+            else x["forwarded_page"].format(url=esc(link)))
+    return f'<p style="border-top:1px solid #ddd;padding-top:8px">{x["forward"]} {back}</p>'
+
+
+def feed_item(cfg: dict, d: dict, base: str, signup: str = "") -> dict:
     x = TEXT["en"]
     link = f'{base}/digest.html' if base else "digest.html"
-    html = (body_html(d, "en", email=True)
+    html = (body_html(d, "en", email=True) + forward_html(link, signup)
             + f'<p><a href="{esc(link)}">{x["read_site"]}</a>. {x["fine"]}</p>')
     pub = datetime.combine(d["date"], time(DIGEST_HOUR), NEPAL_TZ)
     return {"guid": f'newsnepal-digest-{d["date"].isoformat()}', "date": d["date"].isoformat(),
@@ -262,7 +273,7 @@ def make(out: Path, cfg: dict, now: datetime | None = None, previous_feed: str =
     # Feed: today's item replaces any older copy of the same day; keep the newest KEEP_DAYS days.
     # An item for a day is only added once it has stories or rates, so an empty early build never mails out.
     old = [i for i in read_feed(previous_feed) if i["date"] != day.isoformat()]
-    new = [feed_item(cfg, d, base)] if (d["nepal"] or d["rates"]) else []
+    new = [feed_item(cfg, d, base, signup)] if (d["nepal"] or d["rates"]) else []
     feed = sorted(new + old, key=lambda i: i["date"], reverse=True)[:KEEP_DAYS]
     (out / "digest.xml").write_text(write_feed(cfg, feed, base), "utf-8")
     added = _add_to_sitemap(out, base, pages)
