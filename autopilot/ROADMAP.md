@@ -57,7 +57,8 @@ Rank by: more readers or more income per hour of work. Keep each item small enou
     2026-12-20: cause found: the main feeds keep only stories with a finance keyword and "gold" is not one, so
     ShareSansar's daily gold-price story was dropped before topics ran (`config.json` is held by PR #20). Fix:
     topics can now read their own news searches (`feeds` in `scripts/topics.py`); gold reads Google News
-    "gold price Nepal tola" (EN) and "सुनको मूल्य" (NE). **Next:** check the build log `topics: ... gold N`;
+    "gold price Nepal tola" (EN) and "सुनको मूल्य" (NE); first live build gave 1 story, so the same day the searches
+    got `when:7d` (last week only) plus a ShareSansar gold search. **Next:** check the build log `topics: ... gold N`;
     if NE stays thin, try another Nepali phrase. Add "gold" to the main keywords once PR #20 frees `config.json`.
 3. ~~**Daily email digest, ready to switch on.**~~ Done 2026-12-03 (PR #26, `scripts/digest.py`, own workflow step
    before PWA): `digest.html` + `digest.ne.html` "Today in Nepal money" (NRB buying rates for the 7 corridor

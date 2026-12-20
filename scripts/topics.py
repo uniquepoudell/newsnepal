@@ -114,10 +114,14 @@ TOPICS = [
         # daily gold-price story never reached items.json (topic had 0 stories 2026-12-14 to 12-20). The topic
         # reads its own news searches instead (headline + link to the publisher, like every other story).
         "feeds": [
+            # "when:7d" asks Google News for the last week only; without it the search returns mostly older
+            # stories that the age cutoff drops (first live build 2026-12-20: 1 gold story).
             {"name": "Nepal gold price news",
-             "url": "https://news.google.com/rss/search?q=gold+price+Nepal+tola&hl=en-NP&gl=NP&ceid=NP:en"},
+             "url": "https://news.google.com/rss/search?q=gold+price+Nepal+tola+when:7d&hl=en-NP&gl=NP&ceid=NP:en"},
+            {"name": "ShareSansar gold price",
+             "url": "https://news.google.com/rss/search?q=site:sharesansar.com+gold+when:7d&hl=en-NP&gl=NP&ceid=NP:en"},
             {"name": "सुनको मूल्य समाचार", "lang": "ne",
-             "url": "https://news.google.com/rss/search?q=%E0%A4%B8%E0%A5%81%E0%A4%A8%E0%A4%95%E0%A5%8B+%E0%A4%AE%E0%A5%82%E0%A4%B2%E0%A5%8D%E0%A4%AF&hl=ne&gl=NP&ceid=NP:ne"},
+             "url": "https://news.google.com/rss/search?q=%E0%A4%B8%E0%A5%81%E0%A4%A8%E0%A4%95%E0%A5%8B+%E0%A4%AE%E0%A5%82%E0%A4%B2%E0%A5%8D%E0%A4%AF+when:7d&hl=ne&gl=NP&ceid=NP:ne"},
         ],
         "en": {"name": "Gold and silver prices",
                "title": "Gold price in Nepal today: gold and silver news",

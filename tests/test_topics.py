@@ -146,7 +146,9 @@ with tempfile.TemporaryDirectory() as tmp:
     (out / "items.json").write_text(json.dumps({"items": []}), "utf-8")
     res = topics.make(out, cfg, fetcher=fake_fetch, now=NOW)
     assert res["counts"]["gold"] == 3, res["counts"]
-    assert len(calls) == 2 and all("news.google.com" in u for u in calls), calls   # only the gold topic fetches
+    assert len(calls) == 3 and all("news.google.com" in u for u in calls), calls   # only the gold topic fetches
+    assert all("when:7d" in u for u in calls), calls                               # last week only
+    assert res["counts"]["gold"] == 3                                              # same story twice: kept once
     assert res["counts"]["nepse"] == 0 and res["counts"]["ipo"] == 0              # feed stories stay in gold
     gold = (out / "topic-gold.html").read_text("utf-8")
     assert "Gold Price Falls by Rs. 7300 in Tola" in gold and "record per tola" not in gold
