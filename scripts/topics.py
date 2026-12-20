@@ -22,6 +22,7 @@ import json
 import os
 import re
 import sys
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -109,6 +110,15 @@ TOPICS = [
         # of "सुनुवाइ" (hearing) and "सुनाए" (told). Use the phrases gold-price stories actually use.
         "words": ["gold", "gold price", "silver price", "tola", "bullion", "fenegosida",
                   "सुनको", "सुन चाँदी", "सुनचाँदी", "चाँदीको", "तोला"],
+        # The site's main feeds keep only stories with a finance keyword, and "gold" is not one, so ShareSansar's
+        # daily gold-price story never reached items.json (topic had 0 stories 2026-12-14 to 12-20). The topic
+        # reads its own news searches instead (headline + link to the publisher, like every other story).
+        "feeds": [
+            {"name": "Nepal gold price news",
+             "url": "https://news.google.com/rss/search?q=gold+price+Nepal+tola&hl=en-NP&gl=NP&ceid=NP:en"},
+            {"name": "सुनको मूल्य समाचार", "lang": "ne",
+             "url": "https://news.google.com/rss/search?q=%E0%A4%B8%E0%A5%81%E0%A4%A8%E0%A4%95%E0%A5%8B+%E0%A4%AE%E0%A5%82%E0%A4%B2%E0%A5%8D%E0%A4%AF&hl=ne&gl=NP&ceid=NP:ne"},
+        ],
         "en": {"name": "Gold and silver prices",
                "title": "Gold price in Nepal today: gold and silver news",
                "desc": "The latest news on gold and silver prices in Nepal (per tola) from Nepali business publishers, collected every hour with links to the full stories.",
@@ -221,6 +231,28 @@ def match(items: list[dict], topic: dict) -> list[dict]:
     return out
 
 
+def topic_feed_items(topic: dict, fetcher, now: datetime | None = None, max_age_days: int = 10) -> list[dict]:
+    """Stories from a topic's own news searches (topic["feeds"]): parsed like the main feeds, recent ones only,
+    tagged with the topic's category. A feed that fails is reported and skipped, never fatal."""
+    now = now or datetime.now(timezone.utc)
+    cutoff = now - timedelta(days=max_age_days)
+    out = []
+    for feed in topic.get("feeds") or []:
+        f = dict(feed, category=topic.get("cat") or "nepal")
+        try:
+            got = build.parse_feed(fetcher(f["url"]), f)
+        except Exception as e:  # network, HTTP 429, bad XML: keep building
+            print(f"  topics: {topic['id']} feed {f['name']!r} failed: {type(e).__name__}: {e}"[:200])
+            continue
+        fresh = [i for i in got if i.get("published")
+                 and cutoff <= datetime.fromisoformat(i["published"]) <= now + timedelta(hours=1)]
+        if f.get("lang") == "ne":
+            for i in fresh:
+                i.setdefault("title_ne", i["title"])
+        out.extend(fresh)
+    return out
+
+
 def _load(out: Path, name: str) -> list[dict]:
     try:
         return json.loads((out / name).read_text("utf-8")).get("items", [])
@@ -316,11 +348,14 @@ def add_to_sitemap(out: Path, base: str, pages: list[str]) -> int:
     return len(new)
 
 
-def make(out: Path, cfg: dict) -> dict:
+def make(out: Path, cfg: dict, fetcher=None, now: datetime | None = None) -> dict:
+    """fetcher(url) -> bytes reads a topic's own feeds; None (tests) skips them."""
     files = {f: _load(out, f) for f in {t["file"] for t in TOPICS}}
     counts, indexed, pages = {}, [], []
+    max_age = int(cfg["site"].get("max_age_days", 10))
     for topic in TOPICS:
-        stories = match(files[topic["file"]], topic)
+        extra = topic_feed_items(topic, fetcher, now, max_age) if fetcher and topic.get("feeds") else []
+        stories = match(files[topic["file"]] + extra, topic)
         counts[topic["id"]] = len(stories)
         for lang in build.LANGS:
             name = page_file(topic_page(topic["id"]), lang)
@@ -347,7 +382,7 @@ def main() -> None:
     cfg = json.loads(Path(args.config).read_text("utf-8"))
     if os.environ.get("SITE_BASE_URL"):
         cfg["site"]["base_url"] = os.environ["SITE_BASE_URL"]
-    make(Path(args.out), cfg)
+    make(Path(args.out), cfg, fetcher=build.fetch)
 
 
 if __name__ == "__main__":
