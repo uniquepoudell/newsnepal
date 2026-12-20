@@ -53,8 +53,12 @@ Rank by: more readers or more income per hour of work. Keep each item small enou
     **Next:** put the hub in the main nav once PR #20 frees `build.py`.
 2c. ~~**Gold price news topic**~~ Done 2026-12-14: `topic-gold` (+ `.ne`) in `scripts/topics.py`, Nepal stories only,
     whole-word English match and Nepali phrases (`सुनको`, `सुनचाँदी`, `तोला`; plain `सुन` left out because it also starts
-    `सुनुवाइ`). No price number of our own. 2026-12-14 17:34 UTC build: `gold 0` (page noindex until 3 stories). **Next:** if still 0 by
-    2026-12-21, check which feeds carry gold stories (ShareSansar/Merolagani headlines) and widen the words.
+    `सुनुवाइ`). No price number of our own. 2026-12-14 to 12-20 builds: `gold 0` (page noindex until 3 stories).
+    2026-12-20: cause found: the main feeds keep only stories with a finance keyword and "gold" is not one, so
+    ShareSansar's daily gold-price story was dropped before topics ran (`config.json` is held by PR #20). Fix:
+    topics can now read their own news searches (`feeds` in `scripts/topics.py`); gold reads Google News
+    "gold price Nepal tola" (EN) and "सुनको मूल्य" (NE). **Next:** check the build log `topics: ... gold N`;
+    if NE stays thin, try another Nepali phrase. Add "gold" to the main keywords once PR #20 frees `config.json`.
 3. ~~**Daily email digest, ready to switch on.**~~ Done 2026-12-03 (PR #26, `scripts/digest.py`, own workflow step
    before PWA): `digest.html` + `digest.ne.html` "Today in Nepal money" (NRB buying rates for the 7 corridor
    currencies, top 8 Nepal + 3 crypto stories of the last 24 hours, max 2 per publisher) and `digest.xml`, an
@@ -81,6 +85,7 @@ Rank by: more readers or more income per hour of work. Keep each item small enou
     2026-11-26 build: SBS Nepali keeps 1 of 69 and "Nepali news: Australia visa" 0 of 3; check their keyword match.
 
 ## Done
+- 2026-12-20: Gold topic reads its own gold-price news searches (was empty for a week).
 - 2026-12-19: "Forward this to a friend" line in every digest email (Morning Brew idea).
 - 2026-12-19: Home page "Nepal money today" sidebar box (PR #33) and WebSite + Organization JSON-LD on the home
   pages (PR #34), merged after 3 days waiting; build+deploy green (run 50483766771, home box on 2 pages).

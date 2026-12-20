@@ -111,3 +111,51 @@ with tempfile.TemporaryDirectory() as tmp:
     assert "noindex" in (out / "topic-nepse.html").read_text("utf-8")
     assert "No stories about this topic" in (out / "topic-nepse.html").read_text("utf-8")
 print("OK: topic page fallbacks")
+
+# Topics with their own news searches (gold): stories come in through a fetcher, old ones and other topics'
+# stories are dropped, Nepali feed titles count as Nepali, a failing feed never stops the build.
+from datetime import datetime, timedelta, timezone  # noqa: E402
+NOW = datetime(2026, 12, 20, 6, 0, tzinfo=timezone.utc)
+
+
+def rss(*rows):
+    items = "".join(f"<item><title>{t} - {src}</title><link>https://news.google.com/articles/{n}</link>"
+                    f"<pubDate>{(NOW - timedelta(days=age)).strftime('%a, %d %b %Y %H:%M:%S GMT')}</pubDate>"
+                    f"<source url=\"https://{src.lower()}.example\">{src}</source></item>"
+                    for n, (t, src, age) in enumerate(rows))
+    return f"<?xml version=\"1.0\"?><rss><channel>{items}</channel></rss>".encode()
+
+
+calls = []
+
+
+def fake_fetch(url):
+    calls.append(url)
+    if "hl=ne" in url:
+        return rss(("सुनको मूल्य तोलामा ५०० ले बढ्यो", "Onlinekhabar", 1))
+    return rss(("Gold Price Falls by Rs. 7300 in Tola; Silver by 200", "ShareSansar", 0),
+               ("Gold and Silver Price Rises; Check Today's Updated Rate", "ShareSansar", 2),
+               ("Gold price hits record per tola", "Nepalnews", 30),        # older than max_age_days: dropped
+               ("Hydropower company opens IPO", "ShareSansar", 0))          # no gold word: dropped
+
+
+assert topics.topic_feed_items({"id": "x", "cat": "nepal"}, fake_fetch) == []   # topic without feeds
+with tempfile.TemporaryDirectory() as tmp:
+    out = Path(tmp)
+    (out / "sitemap.xml").write_text('<?xml version="1.0"?><urlset></urlset>', "utf-8")
+    (out / "items.json").write_text(json.dumps({"items": []}), "utf-8")
+    res = topics.make(out, cfg, fetcher=fake_fetch, now=NOW)
+    assert res["counts"]["gold"] == 3, res["counts"]
+    assert len(calls) == 2 and all("news.google.com" in u for u in calls), calls   # only the gold topic fetches
+    assert res["counts"]["nepse"] == 0 and res["counts"]["ipo"] == 0              # feed stories stay in gold
+    gold = (out / "topic-gold.html").read_text("utf-8")
+    assert "Gold Price Falls by Rs. 7300 in Tola" in gold and "record per tola" not in gold
+    assert "ShareSansar" in gold and " - ShareSansar<" not in gold                  # publisher credited, not doubled
+    assert "noindex" not in gold and "/topic-gold.html</loc>" in (out / "sitemap.xml").read_text("utf-8")
+    assert "सुनको मूल्य तोलामा" in (out / "topic-gold.ne.html").read_text("utf-8")
+
+    def broken(url):
+        raise OSError("HTTP Error 429: Too Many Requests")
+    res = topics.make(out, cfg, fetcher=broken, now=NOW)
+    assert res["counts"]["gold"] == 0 and "noindex" in (out / "topic-gold.html").read_text("utf-8")
+print("OK: topic feeds (gold)")

@@ -45,3 +45,12 @@ Study ideas, never copy content, images or branding. Add dated notes under each.
     (https://nepalipage.com/) is an Australian Nepali community and business site. Idea noted (not ranked high):
     a diaspora "events" line in the weekly page later, linking out only.
   Not taken: any wording, layout, logos or pictures.
+- 2026-12-20 (weekly study, web search result titles and URLs only; no content copied):
+  - ShareSansar posts a dated gold and silver price story most days (e.g.
+    https://www.sharesansar.com/newsdetail/gold-price-falls-by-rs-7300-in-tola-silver-by-200-2026-12-11); nepsetrading.com
+    and english.nepalnews.com do the same. Our ShareSansar feed already carries them but the main keyword filter
+    dropped them. Idea taken: gold topic reads its own gold-price news search (ROADMAP 2c).
+  - ShareSansar keeps category pages per subject (https://www.sharesansar.com/category/nepse-news,
+    https://www.sharesansar.com/category/stock-market); OnlineKhabar English has an economy category
+    (https://english.onlinekhabar.com/category/economy). Confirms our topic pages; idea noted: an "economy" topic.
+  Not taken: any wording, layout, logos or pictures.
