@@ -4,7 +4,8 @@ Runs after share_card.py, weekly.py, topics.py and digest.py (so their pages exi
 HTML page, once:
   - adds an "Explore" line to the footer linking to the pages that only the sitemap reached so far: the Nepal money
     today hub (money.html), this week in
-    Nepal money (week.html), topics (topics.html), today's digest (digest.html) and the rates archive. English
+    Nepal money (week.html), topics (topics.html), today's digest (digest.html), the rates archive and the
+    advertise page (advertise.html). English
     pages link to English pages and Nepali pages (*.ne.html) to Nepali ones; a link is added only when its page
     exists, so nothing ever points at a missing page.
   - adds Open Graph / Twitter tags that build.py does not write yet: og:site_name, og:url, og:locale and, when the
@@ -39,6 +40,7 @@ LINKS = [  # (page base name, English label, Nepali label)
     ("topics", "Topics", "विषयहरू"),
     ("digest", "Today in 60 seconds", "आज ६० सेकेन्डमा"),
     ("rates-archive", "Past exchange rates", "पुराना विनिमय दर"),
+    ("advertise", "Advertise", "विज्ञापन"),
 ]
 LABEL = {"en": "Explore", "ne": "थप हेर्नुहोस्"}
 
