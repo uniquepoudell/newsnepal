@@ -79,13 +79,19 @@ Rank by: more readers or more income per hour of work. Keep each item small enou
    small "Add News Nepal to your home screen" line on the rates and corridor pages once `build.py` is free.
 7. **NEPSE and rates widgets.** A daily NEPSE index line and NRB rate table page (from official sources only),
    good for search ("NRB exchange rate today", "NEPSE today").
-8. **Sponsor slot.** A clearly labelled "Sponsored" card in the feed and on topic pages, empty until the owner
-   signs a sponsor. Add a "Advertise with us" page with audience info (no invented numbers).
+8. **Sponsor slot.** "Advertise with us" page done 2026-12-21 (`scripts/advertise.py`, own workflow step before
+   sitelinks): `advertise.html` + `.ne`, the sponsor spots that exist (home sidebar, visa sidebar, MARN-checked
+   agent listing, digest line once the list opens), labelling rules, who we turn down, no numbers or prices;
+   contact = repo variable `ADVERTISE_CONTACT_URL`, else `contact_email`, else a pre-filled public GitHub issue.
+   A "Sponsor this spot" box sits last in the home sidebar while no sponsor is set; footer Explore link.
+   **Next:** a labelled sponsor card on topic pages (`topics.py`), and a sponsor line in the digest email
+   (`digest.py`) once there are subscribers; the home-page placeholder text in `build.py` once PR #20 merges.
 9. **Better Nepali.** Once the owner adds `ANTHROPIC_API_KEY`, check translations and the Nepali pages' titles.
 10. **Feed quality.** Drop off-topic stories, add good feeds (official NRB, SEBON, Home Affairs), dedupe better.
     2026-11-26 build: SBS Nepali keeps 1 of 69 and "Nepali news: Australia visa" 0 of 3; check their keyword match.
 
 ## Done
+- 2026-12-21: "Advertise with News Nepal" page (EN/NE) + "Sponsor this spot" home sidebar box.
 - 2026-12-20: Gold topic reads its own gold-price news searches (was empty for a week).
 - 2026-12-19: "Forward this to a friend" line in every digest email (Morning Brew idea).
 - 2026-12-19: Home page "Nepal money today" sidebar box (PR #33) and WebSite + Organization JSON-LD on the home
