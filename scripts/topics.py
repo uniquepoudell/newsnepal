@@ -33,6 +33,8 @@ from build import esc, page_file, page_shell  # noqa: E402
 
 MIN_STORIES = 3
 MAX_STORIES = 30
+# Pages corridors.py makes only when Nepal Rastra Bank's rate was read; linked only when the file exists.
+OPTIONAL_TOOLS = {"jpy-to-npr", "kwd-to-npr", "omr-to-npr", "bhd-to-npr", "gbp-to-npr"}
 
 # Each topic: which saved stories file it reads, an optional category filter, and the words that match it
 # (English and Nepali, matched on title + summary, whole words for Latin text).
@@ -85,7 +87,8 @@ TOPICS = [
                "intro": "विदेशमा रहेका नेपालीले घर पठाउने पैसा र वैदेशिक रोजगारसम्बन्धी समाचार: मासिक आप्रवाह, रेमिट "
                         "कम्पनीका नियम, र खाडी, मलेसिया, कोरिया र अस्ट्रेलियामा रहेका कामदार। हाम्रा दर पेजले आज हरेक "
                         "मुद्राको रुपैयाँमा मूल्य देखाउँछन्।"},
-        "tools": ["aud-to-npr", "sar-to-npr", "qar-to-npr", "aed-to-npr", "myr-to-npr", "krw-to-npr", "rates"],
+        "tools": ["aud-to-npr", "sar-to-npr", "qar-to-npr", "aed-to-npr", "myr-to-npr", "krw-to-npr",
+                  "jpy-to-npr", "kwd-to-npr", "omr-to-npr", "bhd-to-npr", "gbp-to-npr", "rates"],
     },
     {
         "id": "ipo", "file": "items.json", "cat": "nepal",
@@ -185,7 +188,10 @@ TEXT = {
            "tool": {"rates": "Today's NRB exchange rates", "week": "This week in Nepal money",
                     "aud-to-npr": "AUD to NPR today", "sar-to-npr": "Saudi riyal to NPR", "qar-to-npr": "Qatari riyal to NPR",
                     "aed-to-npr": "UAE dirham to NPR", "myr-to-npr": "Malaysian ringgit to NPR",
-                    "krw-to-npr": "Korean won to NPR", "visa": "Australia visa news", "check-agent": "Check your agent"}},
+                    "krw-to-npr": "Korean won to NPR", "jpy-to-npr": "Japanese yen to NPR",
+                    "kwd-to-npr": "Kuwaiti dinar to NPR", "omr-to-npr": "Omani rial to NPR",
+                    "bhd-to-npr": "Bahraini dinar to NPR", "gbp-to-npr": "UK pound to NPR",
+                    "visa": "Australia visa news", "check-agent": "Check your agent"}},
     "ne": {"topics": "विषयहरू", "topics_title": "समाचार विषय: नेप्से, राष्ट्र बैंक, रेमिट्यान्स, आईपीओ, सुनको मूल्य, बिटक्वाइन, विद्यार्थी भिसा",
            "topics_desc": "विषयअनुसार न्युज नेपाल हेर्नुहोस्: नेप्से, नेपाल राष्ट्र बैंक, रेमिट्यान्स, आईपीओ, सुन चाँदीको मूल्य, बिटक्वाइन र अस्ट्रेलिया विद्यार्थी भिसा।",
            "topics_intro": "विषय छान्नुहोस् र त्यससम्बन्धी समाचार मात्र हेर्नुहोस्। हरेक पेज हरेक घण्टा अपडेट हुन्छ।",
@@ -195,7 +201,10 @@ TEXT = {
            "tool": {"rates": "आजको राष्ट्र बैंक विनिमय दर", "week": "यो हप्ताको नेपाल पैसा",
                     "aud-to-npr": "आज AUD बाट NPR", "sar-to-npr": "साउदी रियाल बाट रुपैयाँ", "qar-to-npr": "कतारी रियाल बाट रुपैयाँ",
                     "aed-to-npr": "युएई दिरहम बाट रुपैयाँ", "myr-to-npr": "मलेसियन रिंगिट बाट रुपैयाँ",
-                    "krw-to-npr": "कोरियन वन बाट रुपैयाँ", "visa": "अस्ट्रेलिया भिसा समाचार", "check-agent": "एजेन्ट जाँच्नुहोस्"}},
+                    "krw-to-npr": "कोरियन वन बाट रुपैयाँ", "jpy-to-npr": "जापानी येन बाट रुपैयाँ",
+                    "kwd-to-npr": "कुवेती दिनार बाट रुपैयाँ", "omr-to-npr": "ओमानी रियाल बाट रुपैयाँ",
+                    "bhd-to-npr": "बहराइनी दिनार बाट रुपैयाँ", "gbp-to-npr": "बेलायती पाउन्ड बाट रुपैयाँ",
+                    "visa": "अस्ट्रेलिया भिसा समाचार", "check-agent": "एजेन्ट जाँच्नुहोस्"}},
 }
 
 
@@ -339,6 +348,11 @@ def render_index(cfg: dict, counts: dict[str, int], lang: str) -> str:
                       description=t["topics_desc"], nav_as="index")
 
 
+def live_tools(out: Path, tools: list[str], lang: str) -> list[str]:
+    """The topic's tool links, without optional pages this build did not make."""
+    return [p for p in tools if p not in OPTIONAL_TOOLS or (out / page_file(p, lang)).exists()]
+
+
 def add_to_sitemap(out: Path, base: str, pages: list[str]) -> int:
     sm = out / "sitemap.xml"
     if not base or not sm.exists():
@@ -363,7 +377,7 @@ def make(out: Path, cfg: dict, fetcher=None, now: datetime | None = None) -> dic
         counts[topic["id"]] = len(stories)
         for lang in build.LANGS:
             name = page_file(topic_page(topic["id"]), lang)
-            (out / name).write_text(render(cfg, topic, stories, lang), "utf-8")
+            (out / name).write_text(render(cfg, dict(topic, tools=live_tools(out, topic["tools"], lang)), stories, lang), "utf-8")
             pages.append(name)
             if len(stories) >= MIN_STORIES:
                 indexed.append(name)

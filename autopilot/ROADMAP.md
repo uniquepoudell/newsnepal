@@ -11,8 +11,11 @@ Rank by: more readers or more income per hour of work. Keep each item small enou
       arrows on `rates.html`. History = last 31 NRB days per build merged with live `rates-history.json`.
     - ~~Per-currency landing pages~~ Done 2026-11-27 (PR #18): `aud-`, `sar-`, `qar-`, `aed-`, `myr-`, `krw-`,
       `usd-to-npr.html` (+ Nepali), amounts table, last 14 NRB days. GorkhaPay link only on AUD (it compares AUD only).
-    - **Next:** a Nepali-first headline on the corridor pages (e.g. "साउदी रियाल आजको दर") and adding `kwd-`, `bhd-`,
-      `omr-`, `jpy-to-npr` once we see which pages Search Console shows (needs own domain + Search Console).
+    - **Next:** a Nepali-first headline on the corridor pages (e.g. "साउदी रियाल आजको दर") and more currencies once
+      Search Console shows which pages get searches (needs own domain).
+    - Built 2026-12-22, live once its PR is merged: `jpy-`, `kwd-`, `omr-`, `bhd-`, `gbp-to-npr` (+ Nepali) in
+      `scripts/corridors.py` (own workflow step before topics, NRB rates only), linked from the rates page, the
+      seven older currency pages and the remittance topic.
     - "Gold and silver price today in Nepal" (only from the official FENEGOSIDA published rate; skip if no
       reliable source can be read automatically).
     - "IPO calendar Nepal": open and upcoming IPOs from the NEPSE / SEBON news we already collect, with links to
