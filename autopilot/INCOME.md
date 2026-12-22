@@ -19,6 +19,8 @@ Rejected: crypto exchange or trading referrals (illegal in Nepal), paid visa adv
 selling readers' data, spammy popups.
 
 ## Waiting on owner (in order of value)
+0. Two minutes, unblocks daily publishing: at https://github.com/settings/emails turn on "Keep my email addresses
+   private". Until then every merged PR shows your personal email in the public history.
 1. Buy and point a normal domain (.com or .com.np) at the site: see `DOMAIN.md`. Needed for AdSense and SEO.
 2. Switch on the email digest (free, about 10 minutes, after PR #26 is merged): sign up to Buttondown, MailerLite or
    Beehiiv (all have a free tier with RSS-to-email); create an RSS-to-email automation from
