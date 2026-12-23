@@ -161,3 +161,39 @@ with tempfile.TemporaryDirectory() as tmp:
     res = topics.make(out, cfg, fetcher=broken, now=NOW)
     assert res["counts"]["gold"] == 0 and "noindex" in (out / "topic-gold.html").read_text("utf-8")
 print("OK: topic feeds (gold)")
+
+# Sponsor spot: an invitation while nothing is sold, one labelled card once it is, never on Bitcoin.
+import copy  # noqa: E402
+cfg["monetization"].pop("topic_sponsors", None)
+many = [it(f"NEPSE story number {n}", when=f"2026-11-{30 - n:02d}T09:00:00+00:00") for n in range(5)] \
+    + [it(f"Bitcoin story {n}", cat="crypto") for n in range(4)] + [it("Remittance inflow rises")]
+with tempfile.TemporaryDirectory() as tmp:
+    out = Path(tmp)
+    (out / "items.json").write_text(json.dumps({"items": many}), "utf-8")
+
+    def read(name):
+        return (out / name).read_text("utf-8")
+
+    topics.make(out, cfg)
+    assert read("topic-nepse.html").count("Sponsor this topic") == 1
+    assert 'href="advertise.html"' in read("topic-nepse.html") and 'href="advertise.ne.html"' in read("topic-nepse.ne.html")
+    assert 'class="box sponsor"' not in read("topic-nepse.html")
+    for name in ("topic-bitcoin.html", "topic-remittance.html", "topics.html"):   # crypto, thin page, topic list
+        assert "Sponsor this topic" not in read(name), name
+
+    c2 = copy.deepcopy(cfg)
+    c2["monetization"]["topic_sponsors"] = {
+        "nepse": {"text": "Acme <b>Books</b>", "text_ne": "एक्मे पुस्तक", "url": "https://acme.example/?a=1&b=2"},
+        "remittance": {"text": "Plain Co", "url": "javascript:alert(1)"},
+        "bitcoin": {"text": "Some Exchange", "url": "https://exchange.example"}}
+    topics.make(out, c2)
+    page = read("topic-nepse.html")
+    assert page.count('class="box sponsor"') == 1 and "<h3>Sponsor</h3>" in page and "Sponsor this topic" not in page
+    assert '<a href="https://acme.example/?a=1&amp;b=2" target="_blank" rel="noopener sponsored">Acme &lt;b&gt;Books&lt;/b&gt;</a>' in page
+    feed = page.split('<div class="stories">')[1]
+    assert feed.split('class="box sponsor"')[0].count("<article") == 4 and feed.count("<article") == 5
+    assert "acme.example" not in page.split("application/ld+json")[1], "a sponsor is never listed as a story"
+    assert "<h3>प्रायोजक</h3>" in read("topic-nepse.ne.html") and "एक्मे पुस्तक" in read("topic-nepse.ne.html")
+    assert "Plain Co" in read("topic-remittance.html") and "javascript:" not in read("topic-remittance.html")
+    assert "Some Exchange" not in read("topic-bitcoin.html") and "exchange.example" not in read("topic-bitcoin.html")
+print("OK: topic sponsor spot")

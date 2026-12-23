@@ -87,8 +87,10 @@ Rank by: more readers or more income per hour of work. Keep each item small enou
    agent listing, digest line once the list opens), labelling rules, who we turn down, no numbers or prices;
    contact = repo variable `ADVERTISE_CONTACT_URL`, else `contact_email`, else a pre-filled public GitHub issue.
    A "Sponsor this spot" box sits last in the home sidebar while no sponsor is set; footer Explore link.
-   **Next:** a labelled sponsor card on topic pages (`topics.py`), and a sponsor line in the digest email
-   (`digest.py`) once there are subscribers; the home-page placeholder text in `build.py` once PR #20 merges.
+   Built 2026-12-23, live once its PR is merged: one sponsor per topic page (`monetization.topic_sponsors` in
+   `config.json`, see GUIDE.md), a labelled row after the fourth story; until one is sold, a "Sponsor this topic"
+   box in the sidebar. Never on Bitcoin, never on thin pages.
+   **Next:** a sponsor line in the digest email (`digest.py`) once there are subscribers; the home-page placeholder text in `build.py` once PR #20 merges.
 9. **Better Nepali.** Once the owner adds `ANTHROPIC_API_KEY`, check translations and the Nepali pages' titles.
 10. **Feed quality.** Drop off-topic stories, add good feeds (official NRB, SEBON, Home Affairs), dedupe better.
     2026-11-26 build: SBS Nepali keeps 1 of 69 and "Nepali news: Australia visa" 0 of 3; check their keyword match.

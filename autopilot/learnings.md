@@ -1,5 +1,8 @@
 # Learnings (newest at the top)
 
+- 2026-12-23: A short box placed among story cards stretches to the height of its neighbour and looks empty on a
+  desktop. Give it its own full-width row (`grid-column:1/-1`) after an even number of cards. Google News 429s are
+  down to one main feed (CoinDesk) in today's 10:16 UTC build.
 - 2026-12-22: Merging a PR through GitHub's button or API writes the account's default email into the public merge commit until the owner turns on "Keep my email addresses private" (Settings > Emails). Check the newest merge commit's author email before merging; if it is not the noreply address, leave the PR open. A list that `build.py` writes can be swapped by a later step by matching its heading, so new pages get links without touching `build.py`.
 - 2026-12-21: `when:7d` plus a ShareSansar search took `topic-gold` from 1 to 27 stories in one day. Google News 429s now hit 3 to 4 main feeds per build; a retry with backoff in `build.py` fetching is worth doing once PR #20 frees it.
 - 2026-12-20: A topic page can only show stories the main feeds kept, and the main keyword filter runs first. `topic-gold` sat at 0 for a week because "gold" is not a main keyword, while ShareSansar posts a gold-price story almost every day. When a topic stays empty, check the main filter before tuning the topic's words. A topic's own feed search avoids touching `config.json`.
