@@ -11,8 +11,11 @@ Rank by: more readers or more income per hour of work. Keep each item small enou
       arrows on `rates.html`. History = last 31 NRB days per build merged with live `rates-history.json`.
     - ~~Per-currency landing pages~~ Done 2026-11-27 (PR #18): `aud-`, `sar-`, `qar-`, `aed-`, `myr-`, `krw-`,
       `usd-to-npr.html` (+ Nepali), amounts table, last 14 NRB days. GorkhaPay link only on AUD (it compares AUD only).
-    - **Next:** a Nepali-first headline on the corridor pages (e.g. "साउदी रियाल आजको दर") and adding `kwd-`, `bhd-`,
-      `omr-`, `jpy-to-npr` once we see which pages Search Console shows (needs own domain + Search Console).
+    - **Next:** a Nepali-first headline on the corridor pages (e.g. "साउदी रियाल आजको दर") and more currencies once
+      Search Console shows which pages get searches (needs own domain).
+    - Built 2026-12-22, live once its PR is merged: `jpy-`, `kwd-`, `omr-`, `bhd-`, `gbp-to-npr` (+ Nepali) in
+      `scripts/corridors.py` (own workflow step before topics, NRB rates only), linked from the rates page, the
+      seven older currency pages and the remittance topic.
     - "Gold and silver price today in Nepal" (only from the official FENEGOSIDA published rate; skip if no
       reliable source can be read automatically).
     - "IPO calendar Nepal": open and upcoming IPOs from the NEPSE / SEBON news we already collect, with links to
@@ -84,8 +87,10 @@ Rank by: more readers or more income per hour of work. Keep each item small enou
    agent listing, digest line once the list opens), labelling rules, who we turn down, no numbers or prices;
    contact = repo variable `ADVERTISE_CONTACT_URL`, else `contact_email`, else a pre-filled public GitHub issue.
    A "Sponsor this spot" box sits last in the home sidebar while no sponsor is set; footer Explore link.
-   **Next:** a labelled sponsor card on topic pages (`topics.py`), and a sponsor line in the digest email
-   (`digest.py`) once there are subscribers; the home-page placeholder text in `build.py` once PR #20 merges.
+   Built 2026-12-23, live once its PR is merged: one sponsor per topic page (`monetization.topic_sponsors` in
+   `config.json`, see GUIDE.md), a labelled row after the fourth story; until one is sold, a "Sponsor this topic"
+   box in the sidebar. Never on Bitcoin, never on thin pages.
+   **Next:** a sponsor line in the digest email (`digest.py`) once there are subscribers; the home-page placeholder text in `build.py` once PR #20 merges.
 9. **Better Nepali.** Once the owner adds `ANTHROPIC_API_KEY`, check translations and the Nepali pages' titles.
 10. **Feed quality.** Drop off-topic stories, add good feeds (official NRB, SEBON, Home Affairs), dedupe better.
     2026-11-26 build: SBS Nepali keeps 1 of 69 and "Nepali news: Australia visa" 0 of 3; check their keyword match.

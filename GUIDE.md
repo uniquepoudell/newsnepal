@@ -72,6 +72,7 @@ pencil icon) and commit. The site rebuilds within a minute. Empty values stay hi
 | `adsense_client` | Your AdSense id, like `ca-pub-1234567890123456`. The build adds `ads.txt` for you. |
 | `adsense_slot_top`, `adsense_slot_feed` | Ad unit ids from AdSense. The feed ad shows every `ad_every_n_items` stories. |
 | `sponsor.text`, `sponsor.url` | A sponsor's line and link for the sidebar. |
+| `topic_sponsors` | Optional. One sponsor per topic page, for example `"topic_sponsors": {"gold": {"text": "Your sponsor's line", "url": "https://..."}}`. Topic ids: `nepse`, `nrb`, `remittance`, `ipo`, `gold`, `student-visa`. Bitcoin never takes one. |
 | `affiliate_links` | Label, URL and short note for each link. |
 | `donations.addresses` | Your public wallet addresses. Only the **public** address, never a seed phrase or private key. |
 | `contact_email` | Shown in the footer so sponsors can reach you. Use a separate address if you want privacy. |

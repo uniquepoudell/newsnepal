@@ -57,6 +57,8 @@ TEXT = {
             "<b>Home page sponsor box</b> (English and Nepali home pages): one sponsor at a time, your short text "
             "and link.",
             "<b>Australia visa section sponsor box</b>, beside visa news for Nepali students and workers.",
+            "<b>Topic page sponsor card</b>: one sponsor per topic, such as gold prices, NEPSE, remittance or student "
+            "visa, shown among the stories.",
             "<b>Featured listing for registered migration agents</b> in the visa section. We check every MARN on "
             "the official register before listing.",
             "<b>Sponsored line in the daily \u201cToday in 60 seconds\u201d email</b>, once the email list opens.",
@@ -100,6 +102,8 @@ TEXT = {
             "<b>होम पेजको प्रायोजक बक्स</b> (अंग्रेजी र नेपाली होम पेज): एक पटकमा एउटा प्रायोजक, तपाईंको छोटो "
             "सन्देश र लिंक।",
             "<b>अस्ट्रेलिया भिसा खण्डको प्रायोजक बक्स</b>, नेपाली विद्यार्थी र कामदारका लागि भिसा समाचारको छेउमा।",
+            "<b>विषय पेजको प्रायोजक कार्ड</b>: सुनको मूल्य, नेप्से, रेमिट्यान्स वा विद्यार्थी भिसा जस्ता हरेक विषयमा "
+            "एउटा प्रायोजक, समाचारको बीचमा।",
             "<b>दर्ता भएका माइग्रेसन एजेन्टको विशेष सूची</b> भिसा खण्डमा। सूचीमा राख्नुअघि हामी हरेक MARN "
             "आधिकारिक रजिस्टरमा जाँच्छौं।",
             "<b>दैनिक \u201cआज ६० सेकेन्डमा\u201d इमेलमा प्रायोजित लाइन</b>, इमेल सूची सुरु भएपछि।",

@@ -10,6 +10,11 @@ and adds the pages that have enough stories to sitemap.xml. A page with fewer th
 written (so links never break) but marked noindex and left out of the sitemap, so search engines never see a
 thin page.
 
+Sponsors: config.json monetization.topic_sponsors maps a topic id to {"text": ..., "url": "https://..."} (optional
+"text_ne"). A set sponsor shows as one card, labelled "Sponsor", as a full-width row after the fourth story, with its link tagged
+rel="sponsored". Without one, topic pages that have enough stories carry a small "Sponsor this topic" box linking
+to advertise.html. Bitcoin never takes a sponsor (crypto trading is illegal in Nepal).
+
 Search engines rank pages, not one long home page, so each topic gets a stable address of its own. Runs as its
 own workflow step so it never needs changes to build.py.
 
@@ -33,6 +38,10 @@ from build import esc, page_file, page_shell  # noqa: E402
 
 MIN_STORIES = 3
 MAX_STORIES = 30
+SPONSOR_AFTER = 4            # a sponsor card follows this many stories
+NO_SPONSOR = {"bitcoin"}     # topics that never sell a spot, whatever config.json says
+# Pages corridors.py makes only when Nepal Rastra Bank's rate was read; linked only when the file exists.
+OPTIONAL_TOOLS = {"jpy-to-npr", "kwd-to-npr", "omr-to-npr", "bhd-to-npr", "gbp-to-npr"}
 
 # Each topic: which saved stories file it reads, an optional category filter, and the words that match it
 # (English and Nepali, matched on title + summary, whole words for Latin text).
@@ -85,7 +94,8 @@ TOPICS = [
                "intro": "विदेशमा रहेका नेपालीले घर पठाउने पैसा र वैदेशिक रोजगारसम्बन्धी समाचार: मासिक आप्रवाह, रेमिट "
                         "कम्पनीका नियम, र खाडी, मलेसिया, कोरिया र अस्ट्रेलियामा रहेका कामदार। हाम्रा दर पेजले आज हरेक "
                         "मुद्राको रुपैयाँमा मूल्य देखाउँछन्।"},
-        "tools": ["aud-to-npr", "sar-to-npr", "qar-to-npr", "aed-to-npr", "myr-to-npr", "krw-to-npr", "rates"],
+        "tools": ["aud-to-npr", "sar-to-npr", "qar-to-npr", "aed-to-npr", "myr-to-npr", "krw-to-npr",
+                  "jpy-to-npr", "kwd-to-npr", "omr-to-npr", "bhd-to-npr", "gbp-to-npr", "rates"],
     },
     {
         "id": "ipo", "file": "items.json", "cat": "nepal",
@@ -181,21 +191,33 @@ TEXT = {
            "topics_intro": "Pick a topic to see only the stories about it. Each page updates every hour.",
            "stories": "{n} stories", "latest": "Latest stories", "none": "No stories about this topic right now. "
            "We check every hour; see the home page for all the latest news.",
+           "sponsor": "Sponsor", "sponsor_h": "Sponsor this topic",
+           "sponsor_p": "Put your business beside these stories, clearly marked as a sponsor.",
+           "sponsor_link": "Advertise with us",
            "tools": "Useful pages", "more": "More topics", "home": "All headlines",
            "tool": {"rates": "Today's NRB exchange rates", "week": "This week in Nepal money",
                     "aud-to-npr": "AUD to NPR today", "sar-to-npr": "Saudi riyal to NPR", "qar-to-npr": "Qatari riyal to NPR",
                     "aed-to-npr": "UAE dirham to NPR", "myr-to-npr": "Malaysian ringgit to NPR",
-                    "krw-to-npr": "Korean won to NPR", "visa": "Australia visa news", "check-agent": "Check your agent"}},
+                    "krw-to-npr": "Korean won to NPR", "jpy-to-npr": "Japanese yen to NPR",
+                    "kwd-to-npr": "Kuwaiti dinar to NPR", "omr-to-npr": "Omani rial to NPR",
+                    "bhd-to-npr": "Bahraini dinar to NPR", "gbp-to-npr": "UK pound to NPR",
+                    "visa": "Australia visa news", "check-agent": "Check your agent"}},
     "ne": {"topics": "विषयहरू", "topics_title": "समाचार विषय: नेप्से, राष्ट्र बैंक, रेमिट्यान्स, आईपीओ, सुनको मूल्य, बिटक्वाइन, विद्यार्थी भिसा",
            "topics_desc": "विषयअनुसार न्युज नेपाल हेर्नुहोस्: नेप्से, नेपाल राष्ट्र बैंक, रेमिट्यान्स, आईपीओ, सुन चाँदीको मूल्य, बिटक्वाइन र अस्ट्रेलिया विद्यार्थी भिसा।",
            "topics_intro": "विषय छान्नुहोस् र त्यससम्बन्धी समाचार मात्र हेर्नुहोस्। हरेक पेज हरेक घण्टा अपडेट हुन्छ।",
            "stories": "{n} समाचार", "latest": "ताजा समाचार", "none": "अहिले यो विषयमा समाचार छैन। हामी हरेक घण्टा जाँच्छौं; "
            "सबै ताजा समाचारका लागि गृहपृष्ठ हेर्नुहोस्।",
+           "sponsor": "प्रायोजक", "sponsor_h": "यो विषय प्रायोजन गर्नुहोस्",
+           "sponsor_p": "यी समाचारको छेउमा आफ्नो व्यवसाय राख्नुहोस्, प्रायोजक भनी स्पष्ट लेखिनेछ।",
+           "sponsor_link": "हामीसँग विज्ञापन गर्नुहोस्",
            "tools": "उपयोगी पेज", "more": "थप विषय", "home": "सबै समाचार",
            "tool": {"rates": "आजको राष्ट्र बैंक विनिमय दर", "week": "यो हप्ताको नेपाल पैसा",
                     "aud-to-npr": "आज AUD बाट NPR", "sar-to-npr": "साउदी रियाल बाट रुपैयाँ", "qar-to-npr": "कतारी रियाल बाट रुपैयाँ",
                     "aed-to-npr": "युएई दिरहम बाट रुपैयाँ", "myr-to-npr": "मलेसियन रिंगिट बाट रुपैयाँ",
-                    "krw-to-npr": "कोरियन वन बाट रुपैयाँ", "visa": "अस्ट्रेलिया भिसा समाचार", "check-agent": "एजेन्ट जाँच्नुहोस्"}},
+                    "krw-to-npr": "कोरियन वन बाट रुपैयाँ", "jpy-to-npr": "जापानी येन बाट रुपैयाँ",
+                    "kwd-to-npr": "कुवेती दिनार बाट रुपैयाँ", "omr-to-npr": "ओमानी रियाल बाट रुपैयाँ",
+                    "bhd-to-npr": "बहराइनी दिनार बाट रुपैयाँ", "gbp-to-npr": "बेलायती पाउन्ड बाट रुपैयाँ",
+                    "visa": "अस्ट्रेलिया भिसा समाचार", "check-agent": "एजेन्ट जाँच्नुहोस्"}},
 }
 
 
@@ -285,7 +307,32 @@ def _json_ld(cfg: dict, topic: dict, stories: list[dict], lang: str) -> str:
 
 
 
-def _side(topic: dict | None, lang: str) -> str:
+def topic_sponsor(cfg: dict, topic: dict) -> dict | None:
+    """The paid sponsor set for this topic, or None. Only an https:// link is used; without one it is plain text."""
+    if topic["id"] in NO_SPONSOR:
+        return None
+    sp = ((cfg.get("monetization") or {}).get("topic_sponsors") or {}).get(topic["id"]) or {}
+    text = (sp.get("text") or "").strip()
+    if not text:
+        return None
+    url = (sp.get("url") or "").strip()
+    return {"text": text, "text_ne": (sp.get("text_ne") or "").strip(), "url": url if url.startswith("https://") else ""}
+
+
+def sponsor_card(sp: dict, lang: str) -> str:
+    text = esc((sp["text_ne"] if lang == "ne" else "") or sp["text"])
+    if sp["url"]:
+        text = f'<a href="{esc(sp["url"])}" target="_blank" rel="noopener sponsored">{text}</a>'
+    return f'<section class="box sponsor" style="grid-column:1/-1"><h3>{TEXT[lang]["sponsor"]}</h3><p>{text}</p></section>'
+
+
+def sponsor_invite(lang: str) -> str:
+    t = TEXT[lang]
+    return (f'<section class="box advertise"><h3>{t["sponsor_h"]}</h3><p>{t["sponsor_p"]}</p>'
+            f'<p><a href="{page_file("advertise", lang)}">{t["sponsor_link"]} →</a></p></section>')
+
+
+def _side(topic: dict | None, lang: str, extra: str = "") -> str:
     t = TEXT[lang]
     parts = []
     tools = (topic or {}).get("tools") or ["rates", "week"]
@@ -295,7 +342,7 @@ def _side(topic: dict | None, lang: str) -> str:
     others = [o for o in TOPICS if not topic or o["id"] != topic["id"]]
     lis = "".join(f'<li><a href="{page_file(topic_page(o["id"]), lang)}">{esc(o[lang]["name"])}</a></li>' for o in others)
     parts.append(f'<section class="box"><h3>{t["more"]}</h3><ul>{lis}</ul></section>')
-    return f'<aside class="side">{"".join(parts)}</aside>'
+    return f'<aside class="side">{"".join(parts)}{extra}</aside>'
 
 
 def render(cfg: dict, topic: dict, stories: list[dict], lang: str) -> str:
@@ -303,8 +350,14 @@ def render(cfg: dict, topic: dict, stories: list[dict], lang: str) -> str:
     cats = {c["id"]: build.tr(c.get("label_i18n") or {"en": c["label"]}, lang) for c in cfg["categories"]}
     cats.setdefault("visa", build.T[lang]["visa"])
     colors = build.cat_colors(cfg)
-    cards = "\n".join(build.story_card(it, lang, cats, colors=colors) for it in stories) \
-        or f'<p class="empty">{t["none"]}</p>'
+    cards = [build.story_card(it, lang, cats, colors=colors) for it in stories]
+    sponsor = topic_sponsor(cfg, topic)
+    if sponsor:
+        cards.insert(SPONSOR_AFTER, sponsor_card(sponsor, lang))   # goes last when there are fewer stories
+    if not stories:
+        cards.insert(0, f'<p class="empty">{t["none"]}</p>')
+    cards = "\n".join(cards)
+    invite = sponsor_invite(lang) if not sponsor and topic["id"] not in NO_SPONSOR and len(stories) >= MIN_STORIES else ""
     body = f"""<main id="main" class="wrap layout">
   <div class="feed">
     <p class="crumbs"><a href="{page_file('index', lang)}">{t['home']}</a> · <a href="{page_file('topics', lang)}">{t['topics']}</a></p>
@@ -318,7 +371,7 @@ def render(cfg: dict, topic: dict, stories: list[dict], lang: str) -> str:
 {cards}
     </div>
   </div>
-  {_side(topic, lang)}
+  {_side(topic, lang, invite)}
 </main>
 {_json_ld(cfg, topic, stories, lang)}"""
     kind = "visa" if topic["file"] == "visa-items.json" else "crypto"
@@ -337,6 +390,11 @@ def render_index(cfg: dict, counts: dict[str, int], lang: str) -> str:
             f'<p>{t["topics_intro"]}</p></div><ul class="topic-list" style="list-style:none;padding:0">{lis}</ul></div>{_side(None, lang)}</main>')
     return page_shell(cfg, lang, "topics", f"{t['topics_title']} | {s['title']}", body,
                       description=t["topics_desc"], nav_as="index")
+
+
+def live_tools(out: Path, tools: list[str], lang: str) -> list[str]:
+    """The topic's tool links, without optional pages this build did not make."""
+    return [p for p in tools if p not in OPTIONAL_TOOLS or (out / page_file(p, lang)).exists()]
 
 
 def add_to_sitemap(out: Path, base: str, pages: list[str]) -> int:
@@ -363,7 +421,7 @@ def make(out: Path, cfg: dict, fetcher=None, now: datetime | None = None) -> dic
         counts[topic["id"]] = len(stories)
         for lang in build.LANGS:
             name = page_file(topic_page(topic["id"]), lang)
-            (out / name).write_text(render(cfg, topic, stories, lang), "utf-8")
+            (out / name).write_text(render(cfg, dict(topic, tools=live_tools(out, topic["tools"], lang)), stories, lang), "utf-8")
             pages.append(name)
             if len(stories) >= MIN_STORIES:
                 indexed.append(name)
